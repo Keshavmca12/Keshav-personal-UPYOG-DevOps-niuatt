@@ -48,9 +48,19 @@ module "eks" {
       min_size     = 1
       max_size      = var.number_of_worker_nodes
       desired_size  = var.number_of_worker_nodes
-
       capacity_type = "SPOT"
+      block_device_mappings = {
+        xvda = {
+          device_name = "/dev/xvda"
 
+          ebs = {
+            volume_size           = 50
+            volume_type           = "gp3"
+            delete_on_termination = true
+            encrypted             = true
+          }
+        }
+      }
       # IMDSv2 hop limit of 2 required for containers to access instance metadata
       metadata_options = {
         http_endpoint               = "enabled"
