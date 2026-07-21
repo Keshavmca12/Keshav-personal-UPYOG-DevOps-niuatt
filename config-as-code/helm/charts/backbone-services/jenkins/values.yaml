@@ -656,6 +656,31 @@ controller:
                   }
               }
 
+          - script: >
+              pipelineJob("cleanup-workspace-script") {
+                  logRotator(-1, 10, -1, -1)
+                  triggers {
+                      cron('0 19 * * *')
+                  }
+                  definition {
+                      cps {
+                          script("""
+                            node('built-in') {
+                              stage('Check disk usage') {
+                                sh 'echo "=== BEFORE CLEANUP ===" && df -h /var/jenkins_home'
+                              }
+                              stage('Clean orphaned workspace@script dirs') {
+                                sh 'find /var/jenkins_home/jobs -name workspace@script -type d -delete 2>/dev/null || true'
+                              }
+                              stage('Check disk usage after cleanup') {
+                                sh 'echo "=== AFTER CLEANUP ===" && df -h /var/jenkins_home'
+                              }
+                            }
+                          """)
+                      }
+                  }
+              }
+
       seed-deployment-jobs: |
         jobs:
           - script: >
