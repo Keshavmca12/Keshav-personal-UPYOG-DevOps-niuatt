@@ -7,7 +7,7 @@ labels:
 ingress:
   enabled: true
   zuul: true
-  context: "garbage-service"
+  context: "gc-services"
 
 # Init Containers Configs
 initContainers:
