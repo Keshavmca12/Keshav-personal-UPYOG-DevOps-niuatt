@@ -408,7 +408,8 @@ egov-persister:
       branch: "niua-dev-2.0"                                    ##### Change repo branch with Your fork Repo branch
 
 pgr-services:
-  memory_limits: 256Mi
+  memory_limits: 512Mi
+  heap: "-Xmx256m -Xms256m"
 
 egov-data-uploader:
   initContainers:
