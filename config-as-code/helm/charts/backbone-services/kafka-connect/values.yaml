@@ -51,6 +51,9 @@ resources: |
   limits:
     memory: {{ .Values.memory_limits | quote }}
 
+egovConfig:
+  namespace: egov
+  name: egov-config
 # Additional Container Envs
 env: |
   - name: CONNECT_REST_ADVERTISED_HOST_NAME
@@ -58,7 +61,7 @@ env: |
       fieldRef:
         fieldPath: status.podIP
   - name: CONNECT_BOOTSTRAP_SERVERS
-    value: "PLAINTEXT://{{ index $.Values "cluster-configs" "configmaps" "egov-config" "data" "kafka-brokers" }}"
+    value: "PLAINTEXT://{{ index (lookup "v1" "ConfigMap" .Values.egovConfig.namespace .Values.egovConfig.name).data "kafka-brokers" }}"
   - name: CONNECT_GROUP_ID
     value: {{ .Values.name }}
   - name: CONNECT_CONFIG_STORAGE_TOPIC
@@ -88,4 +91,4 @@ env: |
   - name: "CONNECT_VALUE_CONVERTER"
     value: "org.apache.kafka.connect.json.JsonConverter"
   - name: "CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE"
-    value: "false"   
+    value: "false" 
