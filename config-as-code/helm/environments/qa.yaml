@@ -522,6 +522,10 @@ billing-service:
   memory_limits: 512Mi
   heap: "-Xmx256m -Xms256m"
 
+dashboard-data-extractor:
+  memory_limits: 512Mi
+  heap: "-Xmx256m -Xms256m"
+
 egf-master:
   memory_limits: 512Mi
   heap: "-Xmx256m -Xms256m"
