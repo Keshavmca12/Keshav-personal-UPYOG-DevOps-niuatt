@@ -23,8 +23,8 @@ image:
 replicas: "1"
 healthChecks:
   enabled: true
-  livenessProbePath: "/health"
-  readinessProbePath: "/health"
+  livenessProbePath: "/dashboard-data-extractor/health"
+  readinessProbePath: "/dashboard-data-extractor/health"
 appType: "java-spring"
 tracing-enabled: true
 heap: "-Xmx256m -Xms256m"
