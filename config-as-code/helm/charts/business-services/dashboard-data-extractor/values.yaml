@@ -1,0 +1,197 @@
+# Common Labels
+labels:
+  app: "dashboard-data-extractor"
+  group: "dashboard-data-extractor"
+
+# Ingress Configs
+ingress:
+  enabled: true
+  zuul: true
+  context: "dashboard-data-extractor"
+
+# Init Containers Configs
+initContainers:
+  dbMigration:
+    enabled: true
+    schemaTable: "dashboard_data_extractor_schema"
+    image:
+      repository: "dashboard-data-extractor-db"
+
+# Container Configs
+image:
+  repository: "dashboard-data-extractor"
+replicas: "1"
+healthChecks:
+  enabled: true
+  livenessProbePath: "/dashboard-data-extractor/health"
+  readinessProbePath: "/dashboard-data-extractor/health"
+appType: "java-spring"
+tracing-enabled: true
+heap: "-Xmx256m -Xms256m"
+java-args: "-Dspring.profiles.active=monitoring"
+
+# Additional Container Envs
+env: |
+  - name: SERVER_PORT
+    value: "8080"
+  - name: JAVA_OPTS
+    value: {{ index .Values "heap" | quote }}
+  - name: JAVA_ARGS
+    value: {{ index .Values "java-args" | quote }}
+  - name: SERVER_CONTEXT_PATH
+    value: /dashboard-data-extractor
+  - name: SECURITY_BASIC_ENABLED
+    value: "false"  
+  - name: MANAGEMENT_SECURITY_ENABLED
+    value: "false"     
+  {{- if index .Values "tracing-enabled" }}
+  - name: TRACER_OPENTRACING_ENABLED
+    value: "true" 
+  {{- end }}
+  {{- if index .Values "java-enable-debug" }}
+  - name: JAVA_ENABLE_DEBUG
+    value: "true"
+  {{- end }}
+  - name: EGOV_USER_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-user
+  - name: EGOV_MDMS_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-mdms-service
+  - name: KAFKA_CONFIG_BOOTSTRAP_SERVER_CONFIG
+    valueFrom:
+      configMapKeyRef:
+        name: egov-config
+        key: kafka-brokers
+  - name: APP_TIMEZONE
+    value: "UTC"
+  - name: EGOV_USER_SEARCH_PATH
+    value: "user/_search"
+  - name: EGOV_USER_OAUTH_PATH
+    value: "user/oauth/token?_=1783573693774"
+  - name: EGOV_USER_OAUTH_BASIC_AUTH
+    value: "Basic ZWdvdi11c2VyLWNsaWVudDo="
+  - name: DASHBOARD_DATA_SYSTEM_USER_USERNAME
+    value: "NDS1"
+  - name: DASHBOARD_DATA_SYSTEM_USER_PASSWORD
+    value: "eGov@123"
+  # State-specific Tenant ID Configuration (Update 'pg' to your state's tenant id)
+  - name: DASHBOARD_DATA_SYSTEM_USER_TENANTID
+    value: "pg"
+  - name: DASHBOARD_DATA_SYSTEM_USER_TYPE
+    value: "EMPLOYEE"
+  - name: STATE_LEVEL_TENANT_ID
+    value: "pg"
+  - name: NATIONAL_DASHBOARD_INGEST_URL
+    value: "http://national-dashboard-ingest.egov:8080/national-dashboard/metric/_ingest"
+  - name: DAILY_INGESTION_CRON
+    value: "0 0 0 * * ?"
+  - name: DASHBOARD_DATA_INGESTION_DEFAULT_START_DATE
+    value: "2026-07-27"
+  # Historical Data / Legacy Ingestion API Configuration
+  - name: LEGACY_INGESTION_ENABLED
+    value: "false"
+  - name: LEGACY_INGESTION_EXECUTE_CRON
+    value: "0 0 2 * * ?"
+  - name: LEGACY_INGESTION_POPULATE_CRON
+    value: "0 0 1 * * ?"
+  # Default fallback time (in months) for inserting historical data when no previous record exists
+  - name: LEGACY_INGESTION_DEFAULT_MONTHS
+    value: "5"
+  # Metric location context (Must match state/ULB registered in National Dashboard)
+  - name: DASHBOARD_DATA_METRIC_ULB
+    value: "pg.citya"
+  - name: DASHBOARD_DATA_METRIC_WARD
+    value: "Block 4"
+  - name: DASHBOARD_DATA_METRIC_REGION
+    value: "Test"
+  - name: DASHBOARD_DATA_METRIC_STATE
+    value: "pg"
+  - name: DASHBOARD_DATA_PERSISTER_ENABLED
+    value: "true"
+  - name: SPRING_KAFKA_CONSUMER_VALUE_DESERIALIZER
+    value: "org.egov.tracer.kafka.deserializer.HashMapDeserializer"
+  - name: SPRING_KAFKA_CONSUMER_KEY_DESERIALIZER
+    value: "org.apache.kafka.common.serialization.StringDeserializer"
+  - name: SPRING_KAFKA_CONSUMER_GROUP_ID
+    value: "dashboard-data-extractor"
+  - name: SPRING_KAFKA_PRODUCER_KEY_SERIALIZER
+    value: "org.apache.kafka.common.serialization.StringSerializer"
+  - name: SPRING_KAFKA_PRODUCER_VALUE_SERIALIZER
+    value: "org.springframework.kafka.support.serializer.JsonSerializer"
+  - name: SPRING_KAFKA_LISTENER_MISSING_TOPICS_FATAL
+    value: "false"
+  - name: SPRING_KAFKA_CONSUMER_PROPERTIES_SPRING_JSON_USE_TYPE_HEADERS
+    value: "false"
+  - name: KAFKA_CONSUMER_CONFIG_AUTO_COMMIT
+    value: "true"
+  - name: KAFKA_CONSUMER_CONFIG_AUTO_COMMIT_INTERVAL
+    value: "100"
+  - name: KAFKA_CONSUMER_CONFIG_SESSION_TIMEOUT
+    value: "15000"
+  - name: KAFKA_CONSUMER_CONFIG_AUTO_OFFSET_RESET
+    value: "earliest"
+  - name: KAFKA_PRODUCER_CONFIG_RETRIES_CONFIG
+    value: "0"
+  - name: KAFKA_PRODUCER_CONFIG_BATCH_SIZE_CONFIG
+    value: "16384"
+  - name: KAFKA_PRODUCER_CONFIG_LINGER_MS_CONFIG
+    value: "1"
+  - name: KAFKA_PRODUCER_CONFIG_BUFFER_MEMORY_CONFIG
+    value: "33554432"
+  # Kafka topics for database persistence. These must match the consumer topics in the egov-persister config (e.g., dashboard-data-extractor-persister.yml)
+  - name: KAFKA_TOPICS_SAVE_INGESTION_DETAIL
+    value: "save-dashboard-ingestion-detail"
+  - name: KAFKA_TOPICS_SAVE_MODULE_INGESTION_DETAIL
+    value: "save-dashboard-module-ingestion-detail"
+  - name: KAFKA_TOPICS_UPDATE_MODULE_INGESTION_DETAIL
+    value: "update-dashboard-module-ingestion-detail"
+  - name: KAFKA_TOPICS_SAVE_ADAPTER_ERROR_LOG
+    value: "save-dashboard-error-log"
+  - name: KAFKA_TOPICS_UPDATE_DASHBOARD_DATA_MODULE_SUMMARY
+    value: "update-dashboard-module-summary"
+  # Enable modules for data extraction (e.g., PT, PGR, NEW_MODULE). Ensure Extractor, Transformer, and Validator classes are implemented.
+  - name: EXTRACTOR_ENABLED_MODULES
+    value: "PT,PGR"
+  - name: DASHBOARD_DATA_OAUTH_RETRY_MAX_ATTEMPTS
+    value: "3"
+  - name: DASHBOARD_DATA_OAUTH_RETRY_BASE_DELAY_MS
+    value: "1000"
+  - name: DASHBOARD_DATA_OAUTH_RETRY_MAX_DELAY_MS
+    value: "5000"
+  - name: DASHBOARD_DATA_RETRY_ENABLED
+    value: "false"
+  - name: DASHBOARD_DATA_RETRY_MAX_ATTEMPTS
+    value: "3"
+  - name: DASHBOARD_DATA_RETRY_BASE_DELAY_MS
+    value: "1000"
+  - name: DASHBOARD_DATA_RETRY_MAX_DELAY_MS
+    value: "5000"
+  # State-specific Property Tax (PT) categorizations, tax heads, and digital payment modes
+  - name: DASHBOARD_DATA_PT_USAGE_CATEGORIES
+    value: "RESIDENTIAL,COMMERCIAL,INDUSTRIAL"
+  - name: DASHBOARD_DATA_PT_TAX_HEADS_TAX
+    value: "PT_TAX"
+  - name: DASHBOARD_DATA_PT_TAX_HEADS_CESS
+    value: "PT_FIRE_CESS,PT_CANCER_CESS"
+  - name: DASHBOARD_DATA_PT_TAX_HEADS_REBATE
+    value: "PT_TIME_REBATE,PT_ADHOC_REBATE"
+  - name: DASHBOARD_DATA_PT_TAX_HEADS_PENALTY
+    value: "PT_TIME_PENALTY,PT_ADHOC_PENALTY"
+  - name: DASHBOARD_DATA_PT_TAX_HEADS_INTEREST
+    value: "PT_TIME_INTEREST"
+  - name: DASHBOARD_DATA_PT_DIGITAL_PAYMENT_MODES
+    value: "ONLINE,CARD"
+  - name: DASHBOARD_DATA_DB_RETRY_MAX_ATTEMPTS
+    value: "3"
+  - name: DASHBOARD_DATA_DB_RETRY_BASE_DELAY_MS
+    value: "1000"
+  - name: DASHBOARD_DATA_DB_RETRY_MAX_DELAY_MS
+    value: "5000"
+  - name: DASHBOARD_DATA_DAILY_CATCH_UP_LIMIT_DAYS
+    value: "7"
+
