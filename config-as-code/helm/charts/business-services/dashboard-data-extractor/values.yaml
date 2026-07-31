@@ -70,9 +70,9 @@ env: |
   - name: APP_TIMEZONE
     value: "UTC"
   - name: EGOV_USER_SEARCH_PATH
-    value: "/user/_search"
+    value: "user/_search"
   - name: EGOV_USER_OAUTH_PATH
-    value: "/user/oauth/token?_=1783573693774"
+    value: "user/oauth/token?_=1783573693774"
   - name: EGOV_USER_OAUTH_BASIC_AUTH
     value: "Basic ZWdvdi11c2VyLWNsaWVudDo="
   - name: DASHBOARD_DATA_SYSTEM_USER_USERNAME
