@@ -171,6 +171,7 @@ cluster-configs:
                 ndc-services: "http://ndc-services:8080/"
                 ndc-calculator: "http://ndc-calculator:8080/"
                 garbage-service: "http://garbage-service:8080/"
+                upyog-draft-service: "http://upyog-draft-service:8080/"
                 
 employee:
   dashboard-url: "https://dashboard.niuatt.in/s/w---s/app/kibana#/dashboard/4e687470-f3c7-11e8-8d09-b151e2b1cf8e?embed=true&_g=(refreshInterval%3A(pause%3A!f%2Cvalue%3A300000)%2Ctime%3A(from%3Anow-15m%2Cmode%3Aquick%2Cto%3Anow))"
@@ -1225,3 +1226,8 @@ prometheus-operator:
         limits:
           memory: 6000Mi
           cpu: 2500m
+
+
+upyog-draft-service:
+  heap: "-Xmx256m -Xms256m"
+  memory_limits: 512Mi
