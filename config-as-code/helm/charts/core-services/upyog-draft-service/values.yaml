@@ -33,11 +33,6 @@ java-args: "-Dspring.profiles.active=monitoring"
 
 # Additional Container Envs
 env: |
-  - name: TL_SERVICES_HOST
-    valueFrom:
-      configMapKeyRef:
-        name: egov-service-host
-        key: tl-services
   {{- if index .Values "global" "tracer-errors-provideexceptionindetails" }}
   - name: TRACER_ERRORS_PROVIDEEXCEPTIONINDETAILS
     valueFrom:
