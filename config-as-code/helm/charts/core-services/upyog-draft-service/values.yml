@@ -55,13 +55,13 @@ env: |
     value: update-upyog-draft-status
   - name: PERSISTER_DELETE_DRAFT_TOPIC
     value: delete-upyog-draft
-   - name: DRAFT_ACTIVE_TTL_DAYS
+  - name: DRAFT_ACTIVE_TTL_DAYS
     value: "90"
-   - name: DRAFT_SUBMITTED_RETENTION_DAYS
+  - name: DRAFT_SUBMITTED_RETENTION_DAYS
     value: "7"
-   - name: DRAFT_DISCARDED_RETENTION_DAYS
+  - name: DRAFT_DISCARDED_RETENTION_DAYS
     value: "7"
-   - name: DRAFT_ORPHAN_RECONCILIATION_ENABLED
+  - name: DRAFT_ORPHAN_RECONCILIATION_ENABLED
     value: "true"
   - name: SPRING_KAFKA_PRODUCER_KEY_SERIALIZER
     value: org.apache.kafka.common.serialization.StringSerializer
