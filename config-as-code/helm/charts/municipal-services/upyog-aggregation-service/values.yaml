@@ -1,0 +1,321 @@
+# Common Labels
+labels:
+  app: "upyog-aggregation-service"
+  group: "rainmaker"
+
+# Ingress Configs
+ingress:
+  enabled: true
+  zuul: true
+  context: "upyog-aggregation-service"
+
+# Init Containers
+initContainers:
+  dbMigration:
+    enabled: false
+
+# Image
+image:
+  repository: "upyog-aggregation-service"
+
+replicas: "1"
+httpPort: 8080
+
+# Go application
+appType: ""
+tracing-enabled: false
+app-env: "uat"
+
+healthChecks:
+  enabled: true
+  livenessProbePath: "/upyog-aggregation-service/liveness"
+  readinessProbePath: "/upyog-aggregation-service/readiness"
+
+metrics:
+  path: "/upyog-aggregation-service/metrics"
+  port: 8080
+
+memory_limits: "256Mi"
+
+resources: |
+  requests:
+    memory: {{ .Values.memory_limits | quote }}
+  limits:
+    memory: {{ .Values.memory_limits | quote }}
+
+env: |
+  # Environment
+  - name: APP_ENV
+    value: {{ index .Values "app-env" | quote }}
+
+  # Server
+  - name: UPYOG_SERVER_PORT
+    value: "8080"
+
+  - name: UPYOG_SERVER_CONTEXTPATH
+    value: "/{{ .Values.ingress.context }}"
+
+  - name: UPYOG_SERVER_READTIMEOUT
+    value: "30s"
+
+  - name: UPYOG_SERVER_WRITETIMEOUT
+    value: "30s"
+
+  - name: UPYOG_SERVER_IDLETIMEOUT
+    value: "120s"
+
+  - name: UPYOG_SERVER_SHUTDOWNTIMEOUT
+    value: "15s"
+
+  - name: UPYOG_SERVER_MAXREQUESTBODYMB
+    value: "5"
+
+  - name: UPYOG_SERVER_ENABLECOMPRESSION
+    value: "true"
+
+  # Redis
+  - name: UPYOG_REDIS_HOST
+    value: "redis-headless.uat"
+
+  - name: UPYOG_REDIS_PORT
+    value: "6379"
+
+  - name: UPYOG_REDIS_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: redis
+        key: password
+
+  - name: UPYOG_REDIS_DB
+    value: "0"
+
+  - name: UPYOG_REDIS_POOLSIZE
+    value: "30"
+
+  - name: UPYOG_REDIS_MINIDLECONNS
+    value: "10"
+
+  - name: UPYOG_REDIS_DIALTIMEOUT
+    value: "5s"
+
+  - name: UPYOG_REDIS_READTIMEOUT
+    value: "3s"
+
+  - name: UPYOG_REDIS_WRITETIMEOUT
+    value: "3s"
+
+  - name: UPYOG_REDIS_ENABLED
+    value: "true"
+
+  # Authentication
+  - name: UPYOG_AUTH_ENABLED
+    value: "true"
+
+  - name: UPYOG_AUTH_JWKSURL
+    value: "https://keycloak.uat.upyog.org/auth/realms/upyog/protocol/openid-connect/certs"
+
+  - name: UPYOG_AUTH_ISSUER
+    value: "https://keycloak.uat.upyog.org/auth/realms/upyog"
+
+  - name: UPYOG_AUTH_AUDIENCE
+    value: "upyog-client"
+
+  - name: UPYOG_AUTH_TOKENEXPLEEWAY
+    value: "60"
+
+  # Observability
+  - name: UPYOG_OBSERVABILITY_METRICS_ENABLED
+    value: "true"
+
+  - name: UPYOG_OBSERVABILITY_METRICS_PATH
+    value: "/metrics"
+
+  - name: UPYOG_OBSERVABILITY_METRICS_NAMESPACE
+    value: "upyog"
+
+  - name: UPYOG_OBSERVABILITY_METRICS_SUBSYSTEM
+    value: "aggregation"
+
+  - name: UPYOG_OBSERVABILITY_TRACING_ENABLED
+    value: "true"
+
+  - name: UPYOG_OBSERVABILITY_TRACING_ENDPOINT
+    value: "jaeger-collector.observability:4317"
+
+  - name: UPYOG_OBSERVABILITY_TRACING_SERVICENAME
+    value: "upyog-aggregation-service"
+
+  - name: UPYOG_OBSERVABILITY_TRACING_SAMPLINGRATE
+    value: "0.1"
+
+  # Providers
+  - name: UPYOG_PROVIDERS_DEFAULTTIMEOUT
+    value: "10s"
+
+  - name: UPYOG_PROVIDERS_MAXRETRIES
+    value: "2"
+
+  - name: UPYOG_PROVIDERS_CACHETTL
+    value: "5m"
+
+  # Rate Limit
+  - name: UPYOG_RATELIMIT_ENABLED
+    value: "true"
+
+  - name: UPYOG_RATELIMIT_REQUESTSPERSECOND
+    value: "500"
+
+  - name: UPYOG_RATELIMIT_BURST
+    value: "1000"
+
+  # Backend Services
+
+  - name: UPYOG_BACKEND_SERVICES_INBOX_BASEURL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: inbox
+
+  - name: UPYOG_BACKEND_SERVICES_BILLING_BASEURL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: billing-service
+
+  - name: UPYOG_BACKEND_SERVICES_PROPERTY_BASEURL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: property-services
+
+  - name: UPYOG_BACKEND_SERVICES_WORKFLOW_BASEURL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-workflow
+
+  - name: UPYOG_BACKEND_SERVICES_TL_SERVICES_BASEURL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: tl-services
+
+  - name: UPYOG_BACKEND_SERVICES_USER_EVENT_BASEURL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-user-event
+
+  - name: UPYOG_BACKEND_SERVICES_ADVERTISEMENT_BASEURL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: adv-services
+
+  - name: UPYOG_BACKEND_SERVICES_DRAFT_BASEURL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: upyog-draft-service
+
+  # Backend Timeouts
+
+  - name: UPYOG_BACKEND_SERVICES_INBOX_TIMEOUT
+    value: "10s"
+
+  - name: UPYOG_BACKEND_SERVICES_BILLING_TIMEOUT
+    value: "10s"
+
+  - name: UPYOG_BACKEND_SERVICES_PROPERTY_TIMEOUT
+    value: "10s"
+
+  - name: UPYOG_BACKEND_SERVICES_WORKFLOW_TIMEOUT
+    value: "10s"
+
+  - name: UPYOG_BACKEND_SERVICES_TL_SERVICES_TIMEOUT
+    value: "10s"
+
+  - name: UPYOG_BACKEND_SERVICES_USER_EVENT_TIMEOUT
+    value: "10s"
+
+  - name: UPYOG_BACKEND_SERVICES_ADVERTISEMENT_TIMEOUT
+    value: "10s"
+
+  - name: UPYOG_BACKEND_SERVICES_DRAFT_TIMEOUT
+    value: "10s"
+
+  # Backend Connection Pool
+
+  - name: UPYOG_BACKEND_SERVICES_INBOX_MAXCONNS
+    value: "100"
+
+  - name: UPYOG_BACKEND_SERVICES_BILLING_MAXCONNS
+    value: "50"
+
+  - name: UPYOG_BACKEND_SERVICES_PROPERTY_MAXCONNS
+    value: "50"
+
+  - name: UPYOG_BACKEND_SERVICES_WORKFLOW_MAXCONNS
+    value: "50"
+
+  - name: UPYOG_BACKEND_SERVICES_TL_SERVICES_MAXCONNS
+    value: "50"
+
+  - name: UPYOG_BACKEND_SERVICES_USER_EVENT_MAXCONNS
+    value: "50"
+
+  - name: UPYOG_BACKEND_SERVICES_ADVERTISEMENT_MAXCONNS
+    value: "50"
+
+  - name: UPYOG_BACKEND_SERVICES_DRAFT_MAXCONNS
+    value: "50"
+
+  # Circuit Breaker
+
+  - name: UPYOG_BACKEND_SERVICES_INBOX_CIRCUITTHRESHOLD
+    value: "5"
+
+  - name: UPYOG_BACKEND_SERVICES_INBOX_CIRCUITTIMEOUT
+    value: "30s"
+
+  - name: UPYOG_BACKEND_SERVICES_BILLING_CIRCUITTHRESHOLD
+    value: "5"
+
+  - name: UPYOG_BACKEND_SERVICES_BILLING_CIRCUITTIMEOUT
+    value: "30s"
+
+  - name: UPYOG_BACKEND_SERVICES_PROPERTY_CIRCUITTHRESHOLD
+    value: "5"
+
+  - name: UPYOG_BACKEND_SERVICES_PROPERTY_CIRCUITTIMEOUT
+    value: "30s"
+
+  - name: UPYOG_BACKEND_SERVICES_WORKFLOW_CIRCUITTHRESHOLD
+    value: "5"
+
+  - name: UPYOG_BACKEND_SERVICES_WORKFLOW_CIRCUITTIMEOUT
+    value: "30s"
+
+  - name: UPYOG_BACKEND_SERVICES_TL_SERVICES_CIRCUITTHRESHOLD
+    value: "5"
+
+  - name: UPYOG_BACKEND_SERVICES_TL_SERVICES_CIRCUITTIMEOUT
+    value: "30s"
+
+  - name: UPYOG_BACKEND_SERVICES_USER_EVENT_CIRCUITTHRESHOLD
+    value: "5"
+
+  - name: UPYOG_BACKEND_SERVICES_USER_EVENT_CIRCUITTIMEOUT
+    value: "30s"
+
+  - name: UPYOG_BACKEND_SERVICES_ADVERTISEMENT_CIRCUITTHRESHOLD
+    value: "5"
+
+  - name: UPYOG_BACKEND_SERVICES_ADVERTISEMENT_CIRCUITTIMEOUT
+    value: "30s"
+
+  - name: UPYOG_BACKEND_SERVICES_DRAFT_CIRCUITTHRESHOLD
+    value: "5"
+
+  - name: UPYOG_BACKEND_SERVICES_DRAFT_CIRCUITTIMEOUT
+    value: "30s"
