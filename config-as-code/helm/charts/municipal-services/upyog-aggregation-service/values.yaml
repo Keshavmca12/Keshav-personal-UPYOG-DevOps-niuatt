@@ -213,7 +213,10 @@ env: |
         key: adv-services
 
   - name: UPYOG_BACKEND_SERVICES_DRAFT_BASEURL
-    value: "http://upyog-draft-service:8080"
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: upyog-draft-service
 
   # Backend Timeouts
 
