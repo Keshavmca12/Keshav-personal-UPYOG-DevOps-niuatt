@@ -173,6 +173,7 @@ cluster-configs:
                 garbage-service: "http://garbage-service:8080/"
                 dashboard-data-extractor: "http://dashboard-data-extractor:8080/"
                 national-dashboard-ingest: "http://national-dashboard-ingest:8080/" # adding so that national-dashboard-ingest can be called from internal service dashboard-data-extractor
+                upyog-aggregation-service: "http://upyog-aggregation-service:8080/"
                 
                 
 employee:
