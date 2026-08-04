@@ -81,7 +81,7 @@ env: |
     value: "6379"
 
   - name: UPYOG_REDIS_PASSWORD
-    value:""
+    value: ""
 
   - name: UPYOG_REDIS_DB
     value: "0"
