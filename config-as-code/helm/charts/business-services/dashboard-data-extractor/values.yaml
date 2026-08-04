@@ -68,9 +68,7 @@ env: |
         name: egov-config
         key: kafka-brokers
   - name: APP_TIMEZONE
-    value: "Asia/Kolkata"
-  - name: TZ
-    value: "Asia/Kolkata"
+    value: "UTC"
   - name: EGOV_USER_SEARCH_PATH
     value: "user/_search"
   - name: EGOV_USER_OAUTH_PATH
@@ -91,7 +89,7 @@ env: |
   - name: NATIONAL_DASHBOARD_INGEST_URL
     value: "http://national-dashboard-ingest.egov:8080/national-dashboard/metric/_ingest"
   - name: DAILY_INGESTION_CRON
-    value: "0 15 17 * * ?"
+    value: "0 30 16 * * ?"
   - name: DASHBOARD_DATA_INGESTION_DEFAULT_START_DATE
     value: "2026-07-27"
   # Historical Data / Legacy Ingestion API Configuration
