@@ -81,9 +81,9 @@ esJavaOpts: "-Xmx448m -Xms448m"
 
 resources:
   requests:
-    memory: "896Mi"
+    memory: "2Gi"
   limits:
-    memory: "896Mi"  
+    memory: "4Gi"  
 
 initResources: {}
   # limits:
