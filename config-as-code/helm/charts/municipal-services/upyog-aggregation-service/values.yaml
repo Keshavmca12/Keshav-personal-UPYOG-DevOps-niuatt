@@ -106,7 +106,7 @@ env: |
 
   # Authentication
   - name: UPYOG_AUTH_ENABLED
-    value: "true"
+    value: "false"
 
   - name: UPYOG_AUTH_JWKSURL
     value: "https://keycloak.uat.upyog.org/auth/realms/upyog/protocol/openid-connect/certs"
