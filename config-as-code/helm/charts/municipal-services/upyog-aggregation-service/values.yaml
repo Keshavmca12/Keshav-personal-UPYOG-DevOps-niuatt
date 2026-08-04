@@ -81,10 +81,7 @@ env: |
     value: "6379"
 
   - name: UPYOG_REDIS_PASSWORD
-    valueFrom:
-      secretKeyRef:
-        name: redis
-        key: password
+    value:""
 
   - name: UPYOG_REDIS_DB
     value: "0"
