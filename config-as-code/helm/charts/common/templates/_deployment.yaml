@@ -141,9 +141,7 @@ spec:
           {{- tpl  .Values.env . | nindent 12 }}
         {{- end -}}         
         {{- if eq .Values.appType "java-spring" }} 
-          {{- if not (contains "APP_TIMEZONE" (.Values.env | default "")) }}
           {{- tpl  .Values.extraEnv.java . | nindent 12 }}         
-          {{- end }}
         {{- end -}} 
         {{- if or (index .Values "global" "tracing-enabled") (index .Values "tracing-enabled") }} 
           {{- tpl  .Values.extraEnv.jaeger . | nindent 12 }}         
