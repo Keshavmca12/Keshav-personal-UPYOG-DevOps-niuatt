@@ -67,8 +67,6 @@ env: |
       configMapKeyRef:
         name: egov-config
         key: kafka-brokers
-  - name: APP_TIMEZONE
-    value: "UTC"
   - name: EGOV_USER_SEARCH_PATH
     value: "user/_search"
   - name: EGOV_USER_OAUTH_PATH
