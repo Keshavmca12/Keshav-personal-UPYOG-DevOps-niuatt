@@ -89,6 +89,8 @@ env: |
       configMapKeyRef:
         name: egov-service-host
         key: egov-localization
+  - name: EGOV_LOCALISATION_SEARCH
+    value: localization/messages/v2/_search
   - name: EGOV_FILESTORE_SERVICE_HOST
     valueFrom:
       configMapKeyRef:
