@@ -154,7 +154,7 @@ env: |
     value: "update-dashboard-module-summary"
   # Enable modules for data extraction (e.g., PT, PGR, NEW_MODULE). Ensure Extractor, Transformer, and Validator classes are implemented.
   - name: EXTRACTOR_ENABLED_MODULES
-    value: "PT,PGR"
+    value: "PT,PGR,CHB"
   - name: DASHBOARD_DATA_OAUTH_RETRY_MAX_ATTEMPTS
     value: "3"
   - name: DASHBOARD_DATA_OAUTH_RETRY_BASE_DELAY_MS
@@ -171,7 +171,11 @@ env: |
     value: "5000"
   # State-specific Property Tax (PT) categorizations, tax heads, and digital payment modes
   - name: DASHBOARD_DATA_PT_USAGE_CATEGORIES
-    value: "RESIDENTIAL,COMMERCIAL,INDUSTRIAL"
+    value: "RESIDENTIAL,COMMERCIAL,INDUSTRIA"
+  - name: DASHBOARD_DATA_CHB_USAGE_CATEGORIES
+    value: "Approved,Rejected,Cancelled"
+  - name: DASHBOARD_DATA_CHB_BOOKING_MODE
+    value: "Online,Offline"
   - name: DASHBOARD_DATA_PT_TAX_HEADS_TAX
     value: "PT_TAX"
   - name: DASHBOARD_DATA_PT_TAX_HEADS_CESS
