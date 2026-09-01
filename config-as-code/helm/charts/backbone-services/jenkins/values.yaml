@@ -23,6 +23,11 @@ oauth:
 
     user:
       - niua-org*nudmteam
+sonarqube:
+  # -- Enable SonarQube analysis in the build pipeline. When enabled, SONAR_HOST_URL and SONAR_TOKEN
+  # must exist as keys in the jenkins-credentials secret.
+  enabled: true
+
 jobBuilder:
   repos: "'https://github.com/niua-org/UPYOG-NIUA.git'"
 
@@ -267,13 +272,13 @@ controller:
   # Set runAsUser to 1000 to let Jenkins run as non-root user 'jenkins', which exists in 'jenkins/jenkins' docker image.
   # When configuring runAsUser to a different value than 0 also set fsGroup to the same value:
   # -- Deprecated in favor of `controller.podSecurityContextOverride`. uid that jenkins runs with.
-  runAsUser: 1000
+  runAsUser: 0
 
   # -- Deprecated in favor of `controller.podSecurityContextOverride`. uid that will be used for persistent volume.
-  fsGroup: 1000
+  fsGroup: 0
 
-  #  -- Deprecated in favor of `controller.podSecurityContextOverride`. fsGroupChangePolicy for the pod security context
-  fsGroupChangePolicy: OnRootMismatch
+  # -- Deprecated in favor of `controller.podSecurityContextOverride`. fsGroupChangePolicy for the pod security context
+  fsGroupChangePolicy: "Always"
 
   # If you have PodSecurityPolicies that require dropping of capabilities as suggested by CIS K8s benchmark, put them here
   # securityContextCapabilities:
@@ -293,10 +298,10 @@ controller:
 
   # -- Allow controlling the securityContext for the jenkins container
   containerSecurityContext:
-    runAsUser: 1000
-    runAsGroup: 1000
+    runAsUser: 0
+    runAsGroup: 0
     readOnlyRootFilesystem: false
-    allowPrivilegeEscalation: false
+    allowPrivilegeEscalation: true
 
   # -- enable or disable the controller k8s service
   serviceEnabled: true
@@ -600,7 +605,7 @@ controller:
   JCasC:
     enabled: true
     defaultConfig: true
-    overwriteConfiguration: false
+    overwriteConfiguration: true
     configUrls: []
 
     configScripts:
@@ -616,7 +621,7 @@ controller:
                   scm:
                     gitSource:
                       credentialsId: "git_read_token"
-                      remote: "https://github.com/niua-org/CIOps.git"
+                      remote: "https://github.com/vikash-niua/CIOps-Vikash.git"
                       traits:
                       - "gitBranchDiscovery"
       github-api-token: |
@@ -650,7 +655,8 @@ controller:
 
                         jobBuilder(
                           urls: [{{ .Values.jobBuilder.repos }}],
-                          createCategoryJobs: params.CREATE_CATEGORY_JOBS
+                          createCategoryJobs: params.CREATE_CATEGORY_JOBS,
+                          sonarEnabled: {{ .Values.sonarqube.enabled }}
                         )
                         """)
                       }
@@ -746,66 +752,18 @@ controller:
         tokenGenerationOnCreationEnabled: false
         usageStatisticsEnabled: true
 
-    # securityRealm: |-
-    #   local:
-    #     allowsSignup: false
-    #     enableCaptcha: false
-    #     users:
-    #       - id: admin
-    #         name: Jenkins Admin
-    #         password: admin123
     securityRealm: |-
-      github:
-        githubWebUri: "https://github.com"
-        githubApiUri: "https://api.github.com"
-        clientID: "${GITHUB_CLIENT_ID}"
-        clientSecret: "${GITHUB_CLIENT_SECRET}"
-        oauthScopes: "read:org,user:email"
+      local:
+        allowsSignup: false
+        enableCaptcha: false
+        users:
+          - id: admin
+            name: Jenkins Admin
+            password: admin123
 
     authorizationStrategy: |-
-      projectMatrix:
-        permissions:
-        {{- range $group := .Values.oauth.acl.admin }}
-          - Agent/Build:{{ $group }}
-          - Agent/Configure:{{ $group }}
-          - Agent/Connect:{{ $group }}
-          - Agent/Create:{{ $group }}
-          - Agent/Delete:{{ $group }}
-          - Agent/Disconnect:{{ $group }}
-          - Credentials/Create:{{ $group }}
-          - Credentials/Delete:{{ $group }}
-          - Credentials/ManageDomains:{{ $group }}
-          - Credentials/Update:{{ $group }}
-          - Credentials/View:{{ $group }}
-          - Job/Build:{{ $group }}
-          - Job/Cancel:{{ $group }}
-          - Job/Configure:{{ $group }}
-          - Job/Create:{{ $group }}
-          - Job/Delete:{{ $group }}
-          - Job/Discover:{{ $group }}
-          - Job/Move:{{ $group }}
-          - Job/Read:{{ $group }}
-          - Job/Workspace:{{ $group }}
-          - Overall/Administer:{{ $group }}
-          - Run/Delete:{{ $group }}
-          - Run/Replay:{{ $group }}
-          - Run/Update:{{ $group }}
-          - View/Configure:{{ $group }}
-          - View/Create:{{ $group }}
-          - View/Delete:{{ $group }}
-          - View/Read:{{ $group }}
-        {{- end }}
-
-        {{- range $group := .Values.oauth.acl.user }}
-          - Agent/Build:{{ $group }}
-          - Job/Build:{{ $group }}
-          - Job/Cancel:{{ $group }}
-          - Job/Read:{{ $group }}
-          - Job/Workspace:{{ $group }}
-          - Overall/Read:{{ $group }}
-          - Run/Replay:{{ $group }}
-          - View/Read:{{ $group }}
-        {{- end }}
+      loggedInUsersCanDoAnything:
+        allowAnonymousRead: false
     
     disable-script-security: |
       security:
@@ -828,7 +786,7 @@ controller:
       # Auto-reload uses the http://<jenkins_url>/reload-configuration-as-code endpoint to reapply config when changes to
       # the configScripts are detected.
       # -- Enable Jenkins Config as Code auto-reload
-      enabled: false
+      enabled: true
       image:
         # -- Registry for the image that triggers the reload
         registry: docker.io
