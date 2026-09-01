@@ -189,7 +189,7 @@ env: |
     valueFrom:
       configMapKeyRef:
         name: egov-service-host
-        key: egov-workflow
+        key: egov-workflow-v2
 
   - name: UPYOG_BACKEND_SERVICES_TL_SERVICES_BASEURL
     valueFrom:
