@@ -8,7 +8,12 @@ ingress:
   enabled: true
   zuul: true
   context: "egov-idgen"
-
+# Container Resources
+resources:
+  requests:
+    memory: "512Mi"
+  limits:
+    memory: "512Mi"
 # Init Containers Configs
 initContainers:
   dbMigration:
