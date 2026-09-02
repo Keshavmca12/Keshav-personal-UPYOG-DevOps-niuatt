@@ -544,11 +544,11 @@ controller:
   ## @param controller.startupProbe.successThreshold Success threshold for startupProbe
   ##
   startupProbe:
-    enabled: false
+    enabled: true
     initialDelaySeconds: 30
     periodSeconds: 10
-    timeoutSeconds: 1
-    failureThreshold: 15
+    timeoutSeconds: 5
+    failureThreshold: 60
     successThreshold: 1
   ## @param controller.customLivenessProbe Custom livenessProbe that overrides the default one
   ##
@@ -923,11 +923,11 @@ broker:
   ## @param broker.startupProbe.successThreshold Success threshold for startupProbe
   ##
   startupProbe:
-    enabled: false
+    enabled: true
     initialDelaySeconds: 30
     periodSeconds: 10
-    timeoutSeconds: 1
-    failureThreshold: 15
+    timeoutSeconds: 5
+    failureThreshold: 60
     successThreshold: 1
   ## @param broker.customLivenessProbe Custom livenessProbe that overrides the default one
   ##

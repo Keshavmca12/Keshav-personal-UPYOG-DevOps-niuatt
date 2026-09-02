@@ -115,7 +115,11 @@ spec:
             - name: http-{{ .Values.httpPort }}
               containerPort: {{ .Values.httpPort }}
               protocol: TCP
-      {{- if .Values.healthChecks.enabled }}              
+      {{- if .Values.healthChecks.enabled }}
+          {{- if .Values.healthChecks.startupProbe }}
+          startupProbe:
+          {{- tpl .Values.healthChecks.startupProbe . | nindent 12 }}
+          {{- end }}
           readinessProbe:
           {{- tpl  .Values.healthChecks.readinessProbe . | nindent 12 }} 
           livenessProbe:
