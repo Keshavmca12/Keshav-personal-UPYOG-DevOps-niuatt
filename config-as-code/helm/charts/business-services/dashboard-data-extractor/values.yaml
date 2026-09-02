@@ -65,27 +65,27 @@ env: |
   - name: AWS_S3_SECRET_KEY
     valueFrom:
       secretKeyRef:
-        name: dashboard-data-extractor-secret
+        name: dashboard-data-extractor
         key: aws-secret-access-key
   - name: AWS_S3_ACCESS_KEY
     valueFrom:
       secretKeyRef:
-        name: dashboard-data-extractor-secret
+        name: dashboard-data-extractor
         key: aws-access-key-id
   - name: AWS_S3_REGION
     valueFrom:
       secretKeyRef:
-        name: dashboard-data-extractor-secret
+        name: dashboard-data-extractor
         key: aws-region
   - name: AWS_S3_BUCKET
     valueFrom:
       secretKeyRef:
-        name: dashboard-data-extractor-secret
+        name: dashboard-data-extractor
         key: aws-s3-bucket-name
   - name: AWS_S3_FOLDER
     valueFrom:
       secretKeyRef:
-        name: dashboard-data-extractor-secret
+        name: dashboard-data-extractor
         key: aws-s3-folder-name
   - name: KAFKA_CONFIG_BOOTSTRAP_SERVER_CONFIG
     valueFrom:
