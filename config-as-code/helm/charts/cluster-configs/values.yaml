@@ -122,6 +122,10 @@ cluster-configs:
     upyog-voice-bot:
       namespace: egov
       name: upyog-voice-bot
+    
+    dashboard-data-extractor:
+      namespace: egov
+      name: dashboard-data-extractor
 
     kafka-connect:
       namespace: [ kafka-cluster, kafka-kraft ]
