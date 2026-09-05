@@ -82,6 +82,15 @@ initContainers:
 
 healthChecks:
     enabled: false
+    startupProbe: |
+        httpGet:
+            path: "{{ .Values.healthChecks.livenessProbePath }}"
+            port: {{ .Values.httpPort }}
+        initialDelaySeconds: 30
+        timeoutSeconds: 5
+        periodSeconds: 10
+        successThreshold: 1
+        failureThreshold: 60
     livenessProbe: |
         httpGet:
             path: "{{ .Values.healthChecks.livenessProbePath }}"
