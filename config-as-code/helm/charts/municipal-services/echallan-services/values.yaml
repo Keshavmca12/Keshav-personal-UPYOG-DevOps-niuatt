@@ -9,6 +9,12 @@ ingress:
   zuul: true
   context: "echallan-services"
 
+resources:
+  requests:
+    memory: "512Mi"
+  limits:
+    memory: "512Mi"
+
 # Init Containers Configs
 initContainers:
   dbMigration:
@@ -21,6 +27,7 @@ initContainers:
 image:
   repository: "echallan-services"
 replicas: "1"
+
 healthChecks:
   enabled: true
   livenessProbePath: "/echallan-services/health"
