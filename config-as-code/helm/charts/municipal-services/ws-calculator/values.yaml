@@ -9,6 +9,12 @@ ingress:
   zuul: true
   context: "ws-calculator"
 
+resources:
+  requests:
+    memory: "512Mi"
+  limits:
+    memory: "512Mi"
+
 # Init Containers Configs
 initContainers:
   dbMigration:
