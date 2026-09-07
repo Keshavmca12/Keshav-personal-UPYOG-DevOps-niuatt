@@ -62,6 +62,8 @@ env: |
       configMapKeyRef:
         name: egov-service-host
         key: egov-mdms-service
+  - name: EGOV_MDMS_SEARCH_ENDPOINT
+    value: "/egov-mdms-service/v1/_search"
   - name: AWS_S3_SECRET_KEY
     valueFrom:
       secretKeyRef:
@@ -229,6 +231,8 @@ env: |
     value: "15000"
   - name: DASHBOARD_DATA_INGESTION_BATCH_SIZE
     value: "10"
+  - name: DASHBOARD_DATA_EXTRACTOR_TENANT_BATCH_SIZE
+    value: "50"
   - name: DASHBOARD_DATA_LEGACY_BATCH_SIZE
     value: "500"
   - name: DASHBOARD_DATA_LEGACY_KEEP_EXCEL_FILE
