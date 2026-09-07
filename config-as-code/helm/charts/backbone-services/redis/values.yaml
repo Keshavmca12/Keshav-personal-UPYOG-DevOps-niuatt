@@ -14,3 +14,14 @@ image:
   tag: "3.2"
 replicas: "1"
 httpPort: 6379
+
+# Mount redis.conf from ConfigMap (image entrypoint hardcodes redis-server /opt/redis.conf)
+extraVolumes: |
+  - name: redis-config
+    configMap:
+      name: redis-config
+
+extraVolumeMounts: |
+  - name: redis-config
+    mountPath: /opt/redis.conf
+    subPath: redis.conf

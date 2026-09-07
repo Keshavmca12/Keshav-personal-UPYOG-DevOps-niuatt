@@ -62,6 +62,31 @@ env: |
       configMapKeyRef:
         name: egov-service-host
         key: egov-mdms-service
+  - name: AWS_S3_SECRET_KEY
+    valueFrom:
+      secretKeyRef:
+        name: dashboard-data-extractor
+        key: aws-secret-access-key
+  - name: AWS_S3_ACCESS_KEY
+    valueFrom:
+      secretKeyRef:
+        name: dashboard-data-extractor
+        key: aws-access-key-id
+  - name: AWS_S3_REGION
+    valueFrom:
+      secretKeyRef:
+        name: dashboard-data-extractor
+        key: aws-region
+  - name: AWS_S3_BUCKET
+    valueFrom:
+      secretKeyRef:
+        name: dashboard-data-extractor
+        key: aws-s3-bucket-name
+  - name: AWS_S3_FOLDER
+    valueFrom:
+      secretKeyRef:
+        name: dashboard-data-extractor
+        key: aws-s3-folder-name
   - name: KAFKA_CONFIG_BOOTSTRAP_SERVER_CONFIG
     valueFrom:
       configMapKeyRef:
@@ -196,4 +221,22 @@ env: |
     value: "5000"
   - name: DASHBOARD_DATA_DAILY_CATCH_UP_LIMIT_DAYS
     value: "7"
+  - name: DASHBOARD_DATA_TIMEOUT_ENABLED
+    value: "false"
+  - name: DASHBOARD_DATA_TIMEOUT_CONNECT_MS
+    value: "5000"
+  - name: DASHBOARD_DATA_TIMEOUT_READ_MS
+    value: "15000"
+  - name: DASHBOARD_DATA_INGESTION_BATCH_SIZE
+    value: "10"
+  - name: DASHBOARD_DATA_LEGACY_BATCH_SIZE
+    value: "500"
+  - name: DASHBOARD_DATA_LEGACY_KEEP_EXCEL_FILE
+    value: "false"
+  - name: SPRING_PROFILES_ACTIVE
+    value: "qa"
+  - name: DASHBOARD_DATA_DAILY_UPLOAD_MODE
+    value: "API"
+  - name: DASHBOARD_DATA_LEGACY_UPLOAD_MODE
+    value: "FILESTORE"
 
