@@ -116,7 +116,7 @@ env: |
   - name: DAILY_INGESTION_CRON
     value: "0 0 9 * * ?"
   - name: DASHBOARD_DATA_INGESTION_DEFAULT_START_DATE
-    value: "2026-07-27"
+    value: "2026-09-07"
   # Historical Data / Legacy Ingestion API Configuration
   - name: LEGACY_INGESTION_ENABLED
     value: "false"
