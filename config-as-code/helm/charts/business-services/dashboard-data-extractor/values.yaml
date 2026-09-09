@@ -198,7 +198,7 @@ env: |
     value: "5000"
   # State-specific Property Tax (PT) categorizations, tax heads, and digital payment modes
   - name: DASHBOARD_DATA_PT_USAGE_CATEGORIES
-    value: "RESIDENTIAL,COMMERCIAL,INDUSTRIA"
+    value: "RESIDENTIAL,COMMERCIAL,INDUSTRIAL"
   - name: DASHBOARD_DATA_CHB_USAGE_CATEGORIES
     value: "Approved,Rejected,Cancelled"
   - name: DASHBOARD_DATA_CHB_BOOKING_MODE
