@@ -82,6 +82,8 @@ env: |
     value: "external-api-request-initiated"
   - name: EXTERNAL_API_AUDIT_RESPONSE_RECEIVED_TOPIC
     value: "external-api-response-received"
+  - name: BULK_INGEST_TEMP_DIR
+    value: "/tmp"
   - name: AWS_S3_SECRET_KEY
     valueFrom:
       secretKeyRef:
