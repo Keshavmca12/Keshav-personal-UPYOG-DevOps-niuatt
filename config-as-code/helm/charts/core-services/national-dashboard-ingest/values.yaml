@@ -76,8 +76,6 @@ env: |
     value: "bulk-ingest-init"
   - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
     value: "kafka-v2.kafka-cluster:9092"
-  - name: SPRING_KAFKA_CONSUMER_AUTO_OFFSET_RESET
-    value: "earliest"
   - name: EXTERNAL_API_AUDIT_REQUEST_INITIATED_TOPIC
     value: "external-api-request-initiated"
   - name: EXTERNAL_API_AUDIT_RESPONSE_RECEIVED_TOPIC
