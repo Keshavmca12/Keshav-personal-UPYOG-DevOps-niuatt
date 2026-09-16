@@ -243,4 +243,6 @@ env: |
     value: "API"
   - name: DASHBOARD_DATA_LEGACY_UPLOAD_MODE
     value: "FILESTORE"
+  - name: NATIONAL_DASHBOARD_BULK_INIT_URL
+    value: "http://egov-national-dashboard-ingest:8080/national-dashboard/bulk/v1/_init"
 
