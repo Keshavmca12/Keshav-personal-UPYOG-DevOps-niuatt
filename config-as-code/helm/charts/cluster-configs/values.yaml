@@ -127,6 +127,10 @@ cluster-configs:
       namespace: egov
       name: dashboard-data-extractor
 
+    national-dashboard-ingest:
+      namespace: egov
+      name: national-dashboard-ingest
+
     kafka-connect:
       namespace: [ kafka-cluster, kafka-kraft ]
       name: kafka-connect-secret
