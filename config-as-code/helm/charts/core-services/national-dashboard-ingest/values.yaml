@@ -84,6 +84,10 @@ env: |
     value: "external-api-response-received"
   - name: BULK_INGEST_TEMP_DIR
     value: "/tmp"
+  - name: SAVE_BULK_INGEST_JOB_TOPIC
+    value: "save-bulk-ingest-job"
+  - name: UPDATE_BULK_INGEST_JOB_TOPIC
+    value: "update-bulk-ingest-job"
   - name: AWS_S3_SECRET_KEY
     valueFrom:
       secretKeyRef:
