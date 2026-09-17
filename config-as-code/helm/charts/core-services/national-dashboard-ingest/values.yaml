@@ -55,8 +55,6 @@ env: |
     value:  {{ index .Values "module-allowed-groupby-fields-mapping" | quote }}
   - name: NATIONAL_DASHBOARD_USER
     value:  {{ index .Values "national-dashboard-user" | quote }}
-  - name: SERVER_TOMCAT_MAX_THREADS
-    value:  {{ index .Values "server-tomcat-max-threads" | quote }}
   - name: JAVA_OPTS
     value: {{ index .Values "heap" | quote }}
   - name: SERVER_PORT
@@ -74,8 +72,6 @@ env: |
     value: "false"
   - name: BULK_INGEST_TOPIC
     value: "bulk-ingest-init"
-  - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
-    value: "kafka-v2.kafka-cluster:9092"
   - name: EXTERNAL_API_AUDIT_REQUEST_INITIATED_TOPIC
     value: "external-api-request-initiated"
   - name: EXTERNAL_API_AUDIT_RESPONSE_RECEIVED_TOPIC
