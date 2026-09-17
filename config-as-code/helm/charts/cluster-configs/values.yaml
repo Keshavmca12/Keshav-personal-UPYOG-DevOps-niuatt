@@ -126,6 +126,10 @@ cluster-configs:
     dashboard-data-extractor:
       namespace: egov
       name: dashboard-data-extractor
+    
+    national-dashboard-ingest:
+      namespace: egov
+      name: national-dashboard-ingest
 
     national-dashboard-ingest:
       namespace: egov
