@@ -83,7 +83,7 @@ env: |
   - name: UPDATE_BULK_INGEST_JOB_TOPIC
     value: "update-bulk-ingest-job"
   - name: BULK_INGEST_BATCH_SIZE
-    value: 100
+    value: "100"
   - name: AWS_S3_SECRET_KEY
     valueFrom:
       secretKeyRef:
