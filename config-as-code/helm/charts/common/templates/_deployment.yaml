@@ -27,7 +27,7 @@ spec:
     metadata:  
       annotations:
       {{- if not .Values.disableAnnotationTimestamp }}      
-        deployment-timestamp: "{{ date "20060102150405" .Release.Time }}"    
+        deployment-timestamp: {{ date "20060102150405" .Release.Time | quote }}    
       {{- end }}          
       {{- if .Values.additionalAnnotations }}                                   
         {{- tpl  .Values.additionalAnnotations . | nindent 8 }}
