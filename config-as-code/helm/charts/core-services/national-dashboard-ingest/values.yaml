@@ -72,4 +72,45 @@ env: |
     value: "false"  
   - name: MANAGEMENT_SECURITY_ENABLED
     value: "false"
+  - name: BULK_INGEST_TOPIC
+    value: "bulk-ingest-init"
+  - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+    value: "kafka-v2.kafka-cluster:9092"
+  - name: EXTERNAL_API_AUDIT_REQUEST_INITIATED_TOPIC
+    value: "external-api-request-initiated"
+  - name: EXTERNAL_API_AUDIT_RESPONSE_RECEIVED_TOPIC
+    value: "external-api-response-received"
+  - name: BULK_INGEST_TEMP_DIR
+    value: "/tmp"
+  - name: SAVE_BULK_INGEST_JOB_TOPIC
+    value: "save-bulk-ingest-job"
+  - name: UPDATE_BULK_INGEST_JOB_TOPIC
+    value: "update-bulk-ingest-job"
+  - name: BULK_INGEST_BATCH_SIZE
+    value: 100
+  - name: AWS_S3_SECRET_KEY
+    valueFrom:
+      secretKeyRef:
+        name: national-dashboard-ingest
+        key: aws-secret-access-key
+  - name: AWS_S3_ACCESS_KEY
+    valueFrom:
+      secretKeyRef:
+        name: national-dashboard-ingest
+        key: aws-access-key-id
+  - name: AWS_S3_REGION
+    valueFrom:
+      secretKeyRef:
+        name: national-dashboard-ingest
+        key: aws-region
+  - name: AWS_S3_BUCKET
+    valueFrom:
+      secretKeyRef:
+        name: national-dashboard-ingest
+        key: aws-s3-bucket-name
+  - name: AWS_S3_FOLDER
+    valueFrom:
+      secretKeyRef:
+        name: national-dashboard-ingest
+        key: aws-s3-folder-name
     
