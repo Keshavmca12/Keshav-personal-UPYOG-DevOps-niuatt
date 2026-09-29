@@ -1,0 +1,66 @@
+{{- if .Values.calert.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.calert.name }}
+  namespace: {{ .Values.calert.namespace }}
+  labels:
+    app: {{ .Values.calert.name }}
+    group: monitoring
+spec:
+  replicas: {{ .Values.calert.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.calert.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.calert.name }}
+        group: monitoring
+    spec:
+      containers:
+      - name: {{ .Values.calert.name }}
+        image: "{{ .Values.calert.image.repository }}:{{ .Values.calert.image.tag }}"
+        imagePullPolicy: IfNotPresent
+        args:
+        - "--config"
+        - "/app/config.sample.toml"
+        ports:
+        - name: http
+          containerPort: {{ .Values.calert.containerPort }}
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /ping
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /ping
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+{{ toYaml .Values.calert.resources | indent 10 }}
+        env:
+        - name: CALERT_PROVIDERS__KAFKA__ENDPOINT
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.calert.endpointSecret.name }}
+              key: {{ .Values.calert.endpointSecret.key }}
+        volumeMounts:
+        - name: config
+          mountPath: /app/config.sample.toml
+          subPath: config.toml
+          readOnly: true
+      volumes:
+      - name: config
+        configMap:
+          name: {{ .Values.calert.name }}-config
+{{- end }}

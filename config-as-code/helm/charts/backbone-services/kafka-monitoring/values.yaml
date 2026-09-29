@@ -1,0 +1,45 @@
+name: kafka-monitoring
+namespace: monitoring
+
+kafkaNamespace: kafka-kraft
+exporterNamespace: kafka-cluster
+
+prometheusRule:
+  enabled: true
+  labels:
+    release: kube-prometheus-stack
+    app: kafka-monitoring
+    group: monitoring
+    team: kafka
+  thresholds:
+    consumerLag: 1000
+    consumerLagGrowing: 100
+    requestHandlerIdlePercent: 0.25
+    jvmHeapUsedRatio: 0.85
+
+calert:
+  enabled: true
+  name: calert
+  namespace: monitoring
+  replicas: 1
+  image:
+    repository: ghcr.io/mr-karan/calert
+    tag: v2.4.0-scratch
+  containerPort: 6000
+  endpointSecret:
+    name: calert-gchat
+    key: endpoint
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+  serviceMonitor:
+    enabled: true
+    interval: 30s
+    labels:
+      release: kube-prometheus-stack
+      app: calert
+      group: monitoring
