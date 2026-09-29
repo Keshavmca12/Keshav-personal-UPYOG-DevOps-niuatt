@@ -237,6 +237,15 @@ env: |
     value: "500"
   - name: DASHBOARD_DATA_LEGACY_KEEP_EXCEL_FILE
     value: "false"
+  # Generic flat delimited dataset file generation configuration (.psv, .csv, .txt)
+  - name: DASHBOARD_DATA_DELIMITED_FILE_ENABLED
+    value: "true"
+  - name: DASHBOARD_DATA_DELIMITED_FILE_DELIMITER
+    value: "|"
+  - name: DASHBOARD_DATA_DELIMITED_FILE_FILE_EXTENSION
+    value: ".psv"
+  - name: DASHBOARD_DATA_DELIMITED_FILE_KEEP_FILE
+    value: "false"
   - name: SPRING_PROFILES_ACTIVE
     value: "qa"
   - name: DASHBOARD_DATA_DAILY_UPLOAD_MODE
@@ -244,5 +253,4 @@ env: |
   - name: DASHBOARD_DATA_LEGACY_UPLOAD_MODE
     value: "FILESTORE"
   - name: NATIONAL_DASHBOARD_BULK_INIT_URL
-    value: "http://egov-national-dashboard-ingest:8080/national-dashboard/bulk/v1/_init"
-
+    value: "http://national-dashboard-ingest.egov:8080/national-dashboard/bulk/v1/_init"

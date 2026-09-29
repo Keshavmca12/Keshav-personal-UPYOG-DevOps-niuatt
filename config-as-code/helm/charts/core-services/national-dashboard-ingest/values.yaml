@@ -72,10 +72,8 @@ env: |
     value: "false"
   - name: BULK_INGEST_TOPIC
     value: "bulk-ingest-init"
-  - name: EXTERNAL_API_AUDIT_REQUEST_INITIATED_TOPIC
-    value: "external-api-request-initiated"
-  - name: EXTERNAL_API_AUDIT_RESPONSE_RECEIVED_TOPIC
-    value: "external-api-response-received"
+  - name: EXTERNAL_API_AUDIT_DETAIL_TOPIC
+    value: "external-api-audit-details"
   - name: BULK_INGEST_TEMP_DIR
     value: "/tmp"
   - name: SAVE_BULK_INGEST_JOB_TOPIC

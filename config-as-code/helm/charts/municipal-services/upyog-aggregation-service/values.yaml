@@ -215,6 +215,12 @@ env: |
         name: egov-service-host
         key: upyog-draft-service
 
+  - name: UPYOG_BACKEND_SERVICES_EMPLOYEE_DASHBOARD_BASEURL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: employee-dashboard
+
   # Backend Timeouts
 
   - name: UPYOG_BACKEND_SERVICES_INBOX_TIMEOUT

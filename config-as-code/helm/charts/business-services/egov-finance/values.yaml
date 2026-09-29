@@ -100,6 +100,8 @@ env: |
       secretKeyRef:  
         name: egov-si-microservice
         key: si-microservice-user
+  - name: JAVA_OPTS
+    value: "-Dsi-microservice-user=$(si-microservice-user) -Dsi-microservice-password=$(si-microservice-password) -Dmail-sender-password=$(mail-sender-password) -Dsms-username=$(sms-username) -Dsms-password=$(sms-password) -Daxis-merchant-access-code=$(axis-merchant-access-code) -Daxis-merchant-user=$(axis-merchant-user) -Daxis-merchant-pwd=$(axis-merchant-pwd) -Daxis-merchant-secret-key=$(axis-merchant-secret-key)"
   - name: min-pool-size
     value: {{ index .Values "min-pool-connection" | quote }}
   - name: max-pool-size
