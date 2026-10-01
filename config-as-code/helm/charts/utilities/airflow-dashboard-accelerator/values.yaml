@@ -14,7 +14,7 @@ dags:
   gitSync:
     enabled: true
     repo: "git@github.com:niua-org/UPYOG-NIUA.git"
-    branch: "niua-dev-2.0"
+    branch: "niua-dev-3.0"
     subPath: "utilities/egov-national-dashboard-accelerator/dags"
     sshKeySecret: "git-creds"
 
@@ -22,7 +22,7 @@ plugins:
   gitSync:
     enabled: true
     repo: "git@github.com:niua-org/UPYOG-NIUA.git"
-    branch: "niua-dev-2.0"
+    branch: "niua-dev-3.0"
     subPath: "utilities/egov-national-dashboard-accelerator/plugins"
     sshKeySecret: "git-creds"
 
