@@ -1,0 +1,62 @@
+
+labels:
+  app: "data-sharing-service-dx"
+  group: "dx"
+
+# Ingress Configs
+ingress:
+  enabled: true
+  zuul: true
+  context: "data-sharing-service-dx"
+
+# Init Containers Configs
+initContainers:
+  dbMigration:
+    enabled: true
+    schemaTable: "data_sharing_service_dx_schema"
+    image:
+      repository: "data-sharing-service-dx-db"
+
+# Container Configs
+image:
+  repository: "data-sharing-service-dx"
+replicas: "1"
+healthChecks:
+  enabled: true
+  livenessProbePath: "/data-sharing-service-dx/health"
+  readinessProbePath: "/data-sharing-service-dx/health"
+appType: "java-spring"
+tracing-enabled: true
+heap: "-Xmx256m -Xms256m"
+
+java-args: "-Dspring.profiles.active=monitoring"
+java-debug: ""
+
+# Additional Container Envs
+env: |
+  - name: DB_URL
+    valueFrom: 
+      configMapKeyRef: 
+        name: egov-config
+        key: pfms-db-url
+  - name: SERVER_PORT
+    value: "8080"
+  - name: JAVA_ARGS
+    value: {{ index .Values "java-args" | quote }}
+  - name: JAVA_ENABLE_DEBUG
+    value: {{ index .Values "java-debug" | quote }}
+
+  - name: PFMS_AUTH_URL
+    value: "https://training.pfms.gov.in/UMGAPI/API/Auth/ValidLogin"
+
+  - name: PFMS_DATA_URL
+    value: "https://training.pfms.gov.in/UMGAPI/API/ULBAPI/GetTransactionalDataFetchedFromULBSystem"
+
+  - name: PFMS_AUTH_USERNAME
+    value: "UMANG_API"
+
+  - name: PFMS_AUTH_PASSWORD
+    value: "0x6AC32E02B0D7AF96F4B620A30708CA31DB9A4A65CA9AD039033E61CA9E180A9A"
+
+  - name: UPYOG_DATA_KAFKA_TOPIC
+    value: state-to-upyog-data-exchange
