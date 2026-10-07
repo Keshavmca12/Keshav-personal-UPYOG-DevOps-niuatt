@@ -23,8 +23,8 @@ image:
 replicas: "1"
 healthChecks:
   enabled: true
-  livenessProbePath: "/upyog-data-dx/health"
-  readinessProbePath: "/upyog-data-dx/health"
+  livenessProbePath: "/data-sharing-service-dx/health"
+  readinessProbePath: "/data-sharing-service-dx/health"
 appType: "java-spring"
 tracing-enabled: true
 heap: "-Xmx512m -Xms512m"
