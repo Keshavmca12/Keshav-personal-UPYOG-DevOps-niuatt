@@ -60,3 +60,10 @@ env: |
 
   - name: UPYOG_DATA_KAFKA_TOPIC
     value: state-to-upyog-data-exchange
+  
+  - name: PFMS_SCHEDULER_CRON
+    value: "0 0 17 * * *"
+
+  - name: PFMS_RETRY_SCHEDULER_CRON
+    value: "0 0 19 * * *"
+
