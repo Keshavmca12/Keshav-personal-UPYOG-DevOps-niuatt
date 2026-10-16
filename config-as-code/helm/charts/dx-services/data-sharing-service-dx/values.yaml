@@ -39,6 +39,11 @@ env: |
       configMapKeyRef: 
         name: egov-config
         key: pfms-db-url
+  - name: PFMS_AUTH_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: data-sharing-service-dx
+        key: pfms-auth-password      
   - name: SERVER_PORT
     value: "8080"
   - name: JAVA_ARGS
@@ -54,9 +59,6 @@ env: |
 
   - name: PFMS_AUTH_USERNAME
     value: "UMANG_API"
-
-  - name: PFMS_AUTH_PASSWORD
-    value: "0x6AC32E02B0D7AF96F4B620A30708CA31DB9A4A65CA9AD039033E61CA9E180A9A"
 
   - name: UPYOG_DATA_KAFKA_TOPIC
     value: state-to-upyog-data-exchange
