@@ -210,10 +210,7 @@ env: |
         key: adv-services
 
   - name: UPYOG_BACKEND_SERVICES_DRAFT_BASEURL
-    valueFrom:
-      configMapKeyRef:
-        name: egov-service-host
-        key: upyog-draft-service
+    value: ""
 
   - name: UPYOG_BACKEND_SERVICES_EMPLOYEE_DASHBOARD_BASEURL
     valueFrom:
