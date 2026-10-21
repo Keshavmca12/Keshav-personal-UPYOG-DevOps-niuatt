@@ -251,65 +251,7 @@ alertmanager:
   config:
     global:
       resolve_timeout: 5m
-      slack_api_url: https://hooks.slack.com/services/T109J63r1DY/BLYD39NH/uMfS5JxoyOzrooJpsrfwDUsY
     receivers:
-    - name: slack-notification
-      slack_configs:
-      - channel: '#niuatt-alerts'
-        color: |-
-          {{ if eq .Status "firing" -}}
-            {{ if eq .CommonLabels.severity "warning" -}}
-              warning
-            {{- else if eq .CommonLabels.severity "critical" -}}
-              danger
-            {{- else -}}
-              #439FE0
-            {{- end -}}
-          {{ else -}}
-            good
-          {{- end }}
-        send_resolved: true
-        text: |-
-          {{ range .Alerts -}}
-          {{- "\n" -}}
-          *Alert:* {{ .Annotations.summary }}
-          {{ if .Labels.severity }}*Severity:* `{{ .Labels.severity }}`{{ end }}
-          *Cluster:* {{ .Labels.cluster }}
-          *Details:*
-          {{ .Annotations.description }}
-          {{ end }}
-        title: |
-          [{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .CommonLabels.alertname }}
-        username: Alertmanager
-    - email_configs:
-      - auth_password: mujp cgjj fhdv wieu
-        auth_username: sahmed@niua.org
-        from: unified.alerts@example.com
-        headers:
-          subject: |
-            [{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .CommonLabels.cluster }} - {{ .CommonLabels.alertname }}
-        html: |-
-          <html>
-          <head>
-          <title>Alert!</title>
-          </head>
-          <body>
-          {{ range .Alerts }}
-          <ul>
-          <li> <b>Alert Name:</b> {{ .Labels.alertname }} </li>
-          <li> <b>Severity:</b> {{ if eq .Labels.severity "critical" }}<b style="color:red;">CRITICAL</b>{{ else if eq .Labels.severity "warning" }}<b style="color:orange;">WARNING</b>{{ else }}<b>{{ .Labels.severity | toUpper }}</b>{{ end }} </li>
-          <li> <b>Summary:-</b> {{ .Annotations.summary }} </li>
-          <li> <b>Cluster:-</b> {{ .Labels.cluster }} </li>
-          <li> <b>Details:</b>
-            <p style="margin-left: 20px; white-space: pre-wrap;"> {{ .Annotations.description }} </p>
-          </li>
-          </ul><br>
-          {{ end }}
-          </body></html>
-        send_resolved: true
-        smarthost: smtp.gmail.com:587
-        to: sahmed@niua.org
-      name: email-notification
     - name: google-chat
       webhook_configs:
       - url: http://calert.monitoring.svc:6000/dispatch
@@ -319,20 +261,8 @@ alertmanager:
       - alertname
       group_interval: 5m
       group_wait: 30s
-      receiver: slack-notification
+      receiver: google-chat
       repeat_interval: 10m
-      routes:
-      - continue: true
-        match:
-          team: kafka
-        receiver: google-chat
-      - continue: true
-        match_re:
-          severity: warning|critical
-        receiver: slack-notification
-      - match:
-          severity: critical
-        receiver: email-notification
   enabled: true
   extraSecret:
     annotations: {}
