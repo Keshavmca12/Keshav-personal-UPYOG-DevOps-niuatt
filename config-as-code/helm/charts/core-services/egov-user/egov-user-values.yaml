@@ -201,3 +201,8 @@ env: |
     value: "/v3/api-docs"
   - name: SPRINGDOC_SWAGGER_UI_PATH
     value: "/swagger-ui.html"
+  - name: FAMILY_SERVICE_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: upyog-family-service
