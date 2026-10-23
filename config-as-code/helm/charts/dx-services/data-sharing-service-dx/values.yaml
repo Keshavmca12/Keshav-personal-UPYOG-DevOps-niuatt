@@ -43,7 +43,12 @@ env: |
     valueFrom:
       secretKeyRef:
         name: data-sharing-service-dx
-        key: pfms-auth-password      
+        key: pfms-auth-password
+  - name: PFMS_AUTH_PWD
+    valueFrom:
+      secretKeyRef:
+        name: data-sharing-service-dx
+        key: pfms-auth-pwd      
   - name: SERVER_PORT
     value: "8080"
   - name: JAVA_ARGS
@@ -55,10 +60,13 @@ env: |
     value: "https://training.pfms.gov.in/UMGAPI/API/Auth/ValidLogin"
 
   - name: PFMS_DATA_URL
-    value: "https://training.pfms.gov.in/UMGAPI/API/ULBAPI/GetTransactionalDataFetchedFromULBSystem"
+    value: "https://api.pfms.gov.in/API/ULBAPI/GetTransactionalDataFetchedFromULBSystem"
 
   - name: PFMS_AUTH_USERNAME
     value: "UMANG_API"
+
+  - name: PFMS_AUTH_USERID
+    value: "NUDM_CDG"
 
   - name: UPYOG_DATA_KAFKA_TOPIC
     value: state-to-upyog-data-exchange
