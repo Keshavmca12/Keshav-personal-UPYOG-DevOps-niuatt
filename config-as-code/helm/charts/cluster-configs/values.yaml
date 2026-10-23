@@ -126,6 +126,9 @@ cluster-configs:
     dashboard-data-extractor:
       namespace: egov
       name: dashboard-data-extractor
+    data-sharing-service-dx:
+      namespace: egov
+      name: data-sharing-service-dx
     
     national-dashboard-ingest:
       namespace: egov
