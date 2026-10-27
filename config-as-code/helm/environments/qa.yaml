@@ -177,6 +177,7 @@ cluster-configs:
                 upyog-aggregation-service: "http://upyog-aggregation-service:8080/"
                 egov-user-event: "http://egov-user-event:8080/" # adding so that egov-user-event can be called from internal services
                 data-sharing-service-dx: "http://data-sharing-service-dx:8080/"
+                requester-services-dx: "http://requester-services-dx:8080/"
                 upyog-family-service: "http://upyog-family-service:8080/"
                 
                 
@@ -743,7 +744,15 @@ gateway:
     /upyog-voice-bot,
     /upyog-voice-bot/assets/styles.css,
     /upyog-voice-bot/assets/constants.js,
-    /upyog-voice-bot/assets/icons.js
+    /upyog-voice-bot/assets/icons.js,
+    /user/users/v2/_login,
+    /user/users/_login,
+    /user/profile/_init,
+    /requester-services-dx/aadhaar/v1/_sendOtp,
+    /requester-services-dx/aadhaar/v1/_verifyOtp,
+    /family/v1/state/_sync,
+    /family/v1/state/_search,
+    /family/v1/state/_details
   egov-mixed-mode-endpoints-whitelist: >-
     /pgr/seva/v1/_create,
     /pgr/seva/v1/_search,

@@ -60,7 +60,7 @@ env: |
     value: "https://epstg.meripehchaan.gov.in/openid/jwt/processOIDCSLORequest.do"
 
   - name: AADHAAR_GATEWAY_MOCK_ENABLED
-    value: "true"
+    value: "false"
 
   - name: AADHAAR_GATEWAY_BASE_URL
     value: "https://api.sandbox.co.in"
