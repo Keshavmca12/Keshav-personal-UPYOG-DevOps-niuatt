@@ -72,16 +72,10 @@ env: |
     value: "/kyc/aadhaar/okyc/otp/verify"
 
   - name: AADHAAR_GATEWAY_API_KEY
-    valueFrom:
-      secretKeyRef:
-        name: dx-credentials
-        key: aadhaar-gateway-api-key
+    value: ""
 
   - name: AADHAAR_GATEWAY_API_SECRET
-    valueFrom:
-      secretKeyRef:
-        name: dx-credentials
-        key: aadhaar-gateway-api-secret
+    value: ""
 
   - name: AADHAAR_GATEWAY_API_VERSION
     value: "1.0"
