@@ -58,3 +58,33 @@ env: |
 
   - name: EPRAMAAN_LOGOUTURI
     value: "https://epstg.meripehchaan.gov.in/openid/jwt/processOIDCSLORequest.do"
+
+  - name: AADHAAR_GATEWAY_MOCK_ENABLED
+    value: "false"
+
+  - name: AADHAAR_GATEWAY_BASE_URL
+    value: "https://api.sandbox.co.in"
+
+  - name: AADHAAR_GATEWAY_SEND_OTP_PATH
+    value: "/kyc/aadhaar/okyc/otp"
+
+  - name: AADHAAR_GATEWAY_VERIFY_OTP_PATH
+    value: "/kyc/aadhaar/okyc/otp/verify"
+
+  - name: AADHAAR_GATEWAY_API_KEY
+    value: ""
+
+  - name: AADHAAR_GATEWAY_API_SECRET
+    value: ""
+
+  - name: AADHAAR_GATEWAY_API_VERSION
+    value: "1.0"
+
+  - name: AADHAAR_GATEWAY_CONNECT_TIMEOUT
+    value: "5000"
+
+  - name: AADHAAR_GATEWAY_READ_TIMEOUT
+    value: "10000"
+
+  - name: AADHAAR_OTP_MAX_ATTEMPTS
+    value: "3"

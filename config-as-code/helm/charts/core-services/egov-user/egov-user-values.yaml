@@ -161,3 +161,52 @@ env: |
   - name: TRACER_OPENTRACING_ENABLED
     value: "true" 
   {{- end }}
+  - name: MDMS_ADDRESS_TYPE_ENABLED
+    value: "true"
+  - name: MDMS_ADDRESS_TYPE_MODULENAME
+    value: "common-masters"
+  - name: MDMS_ADDRESS_TYPE_MASTERNAME
+    value: "AddressType"
+  - name: MDMS_ADDRESS_TYPE_FILTER
+    value: "[?(@.active==true)]"
+  - name: ADDRESS_TYPES_ALLOWED
+    value: "PERMANENT,CORRESPONDENCE,OTHER,OFFICE,TEMPORARY"
+  - name: ADDRESS_TYPE_CACHE_TTL_MILLIS
+    value: "86400000"
+  - name: ADDRESS_TYPE_CACHE_CRON
+    value: "0 0 0 * * *"
+  - name: REQUESTER_SERVICE_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: requester-services-dx
+  - name: REQUESTER_SERVICE_ENDPOINT
+    value: "requester-services-dx/digilocker/details"
+  - name: REQUESTER_AADHAAR_VERIFY_ENDPOINT
+    value: "requester-services-dx/aadhaar/v1/_verifyOtp"
+  - name: FIXED_OTP_ENABLED
+    value: "false"
+  - name: USER_ADDRESS_UPDATE_STRATEGY
+    value: "true"
+  - name: USER_ADDRESS_MANDATORY_FIELDS_ENABLED
+    value: "true"
+  - name: FILESTORE_VALIDATION_ENABLED
+    value: "true"
+  - name: AADHAAR_OTP_MAX_ATTEMPTS
+    value: "3"
+  - name: OTP_MAX_INVALID_ATTEMPTS
+    value: "3"
+  - name: SPRINGDOC_SWAGGER_UI_ENABLED
+    value: "false"
+  - name: SPRINGDOC_API_DOCS_PATH
+    value: "/v3/api-docs"
+  - name: SPRINGDOC_SWAGGER_UI_PATH
+    value: "/swagger-ui.html"
+  - name: FAMILY_SERVICE_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: upyog-family-service
+  - name: FAMILY_SERVICE_STATE_JIT_ENDPOINT
+    value: "/family/v1/state/_jitProvision"
+
