@@ -37,6 +37,12 @@ env: |
 
   - name: SPRING_REDIS_PORT
     value: "6379"
+    
+  - name: SPRING_DATA_REDIS_HOST
+    value: redis.backbone
+
+  - name: SPRING_DATA_REDIS_PORT
+    value: "6379"
 
   - name: JAVA_ARGS
     value: {{ index .Values "java-args" | quote }}
