@@ -179,6 +179,7 @@ cluster-configs:
                 data-sharing-service-dx: "http://data-sharing-service-dx:8080/"
                 requester-services-dx: "http://requester-services-dx:8080/"
                 upyog-family-service: "http://upyog-family-service:8080/"
+                upyog-mcp-server: "http://upyog-mcp-server:8080/"
                 
                 
 employee:
