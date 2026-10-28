@@ -39,3 +39,8 @@ env: |
         key: redis-uri
   - name: UPYOG_MCP_TRUST_GATEWAY_IDENTITY
     value: "true"
+  - name: UPYOG_MCP_USER_SESSION_TENANT_ID
+    valueFrom:
+      configMapKeyRef:
+        name: egov-config
+        key: egov-state-level-tenant-id
