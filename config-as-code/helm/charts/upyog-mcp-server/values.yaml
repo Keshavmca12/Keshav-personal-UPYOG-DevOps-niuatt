@@ -10,32 +10,36 @@ ingress:
 image:
   repository: "upyog-mcp-server"
 replicas: "1"
+healthChecks:
+  enabled: true
+  livenessProbePath: "/actuator/health/liveness"
+  readinessProbePath: "/actuator/health/readiness"
+heap: "-Xmx384m -Xms256m"
 # Env variables for the MCP server
 env: |
   - name: UPYOG_GATEWAY_BASE_URL
     valueFrom:
       configMapKeyRef:
-        name: upyog-mcp-server
-        key: gateway-base-url
+        name: egov-config
+        key: egov-services-fqdn-name
   - name: UPYOG_UI_BASE_URL
     valueFrom:
       configMapKeyRef:
-        name: upyog-mcp-server
-        key: ui-base-url
+        name: egov-config
+        key: egov-services-fqdn-name
   - name: UPYOG_MCP_TOKEN_SECRET
     valueFrom:
       secretKeyRef:
         name: upyog-mcp-server
         key: token-secret
   - name: REDIS_ENABLED
-    valueFrom:
-      configMapKeyRef:
-        name: upyog-mcp-server
-        key: redis-enabled
+    value: "true"
   - name: REDIS_URI
-    valueFrom:
-      secretKeyRef:
-        name: upyog-mcp-server
-        key: redis-uri
+    value: redis.backbone
   - name: UPYOG_MCP_TRUST_GATEWAY_IDENTITY
     value: "true"
+  - name: UPYOG_MCP_USER_SESSION_TENANT_ID
+    valueFrom:
+      configMapKeyRef:
+        name: egov-config
+        key: egov-state-level-tenant-id
