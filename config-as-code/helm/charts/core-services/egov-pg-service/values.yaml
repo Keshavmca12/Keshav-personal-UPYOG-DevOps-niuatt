@@ -236,6 +236,10 @@ env: |
   {{- if index .Values "tracing-enabled" }}
   - name: TRACER_OPENTRACING_ENABLED
     value: "true"
+  - name: ICICI_GATEWAY_URL
+    value: "https://pgpayuat.icicibank.com/tsp/pg/api/v2/initiateSale"
+  - name: ICICI_GATEWAY_URL_STATUS
+    value: "https://pgpayuat.icicibank.com/tsp/pg/api/command"
   - name: PAYGOV_REDIRECT_URL
     value: "https://niuatt.niua.in/pg-service/transaction/v1/_redirect"
   - name: ICICI_REDIRECT_URL
