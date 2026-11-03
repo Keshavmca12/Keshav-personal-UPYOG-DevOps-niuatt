@@ -125,6 +125,12 @@ env: |
     value: "leave-ug-family-member"
   - name: FAMILY_KAFKA_ASSIGN_HOF_TOPIC
     value: "assign-ug-family-hof"
+  - name: KAFKA_TOPICS_NOTIFICATION_SMS
+    value: "egov.core.notification.sms"
+  - name: FAMILY_CONSENT_MOCK_ENABLED
+    value: "false"
+  - name: FAMILY_CONSENT_TOKEN_TTL_MINUTES
+    value: "15"
   - name: FAMILY_DEFAULT_OFFSET
     value: "0"
   - name: FAMILY_DEFAULT_LIMIT
