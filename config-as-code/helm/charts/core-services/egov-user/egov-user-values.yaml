@@ -209,4 +209,6 @@ env: |
         key: upyog-family-service
   - name: FAMILY_SERVICE_STATE_JIT_ENDPOINT
     value: "/family/v1/state/_jitProvision"
+  - name: FAMILY_SERVICE_SEARCH_ENDPOINT
+    value: "/family/v1/family/_search"
 
