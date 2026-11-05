@@ -115,3 +115,49 @@ env: |
 
   - name: AADHAAR_OTP_MAX_ATTEMPTS
     value: "3"
+
+  - name: EGOV_ENC_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-enc-service
+
+  - name: EGOV_ENC_ENCRYPT_ENDPOINT
+    value: "egov-enc-service/crypto/v1/_encrypt"
+
+  - name: EGOV_ENC_DECRYPT_ENDPOINT
+    value: "egov-enc-service/crypto/v1/_decrypt"
+
+  - name: EGOV_IDGEN_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-idgen
+
+  - name: EGOV_IDGEN_PATH
+    value: "egov-idgen/id/_generate"
+
+  - name: EGOV_IDGEN_ACK_NAME
+    value: "esign.txnid"
+
+  - name: EGOV_IDGEN_ACK_FORMAT
+    value: "PG_[cy:yyyy_MM_dd]_[SEQ_EG_PG_TXN]"
+
+  - name: EGOV_USER_ENDPOINT
+    value: "user/digilocker/oauth/token"
+
+  - name: FILESTORE_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-filestore
+
+  - name: FILESTORE_POST_ENDPOINT
+    value: "filestore/v1/files"
+
+  - name: EGOV_PAYER_VALIDATION_ENABLE
+    value: "true"
+
+  - name: EGOV_INTEGRATION_SYSTEM_USER_UUID
+    value: "3b666f31-92c2-4e74-8122-300494b8e978"
+

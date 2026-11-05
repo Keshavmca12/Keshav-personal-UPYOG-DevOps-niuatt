@@ -228,3 +228,5 @@ env: |
     value: "user.document.id"
   - name: EGOV_IDGEN_USER_DOC_ID_FORMAT
     value: "DOC-[cy:yyyy]-[seq_user_doc_id]"
+  - name: EGOV_USER_OAUTH_TOKEN_ENDPOINT
+    value: "/user/oauth/token"
