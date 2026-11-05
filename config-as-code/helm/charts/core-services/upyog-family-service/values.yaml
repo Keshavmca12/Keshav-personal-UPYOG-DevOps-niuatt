@@ -66,6 +66,10 @@ env: |
     value: "family.id"
   - name: EGOV_IDGEN_FAMILY_ID_FORMAT
     value: "FAM-[cy:yyyy]-[seq_family_id]"
+  - name: EGOV_IDGEN_MEMBER_ID_NAME
+    value: "family.member.id"
+  - name: EGOV_IDGEN_MEMBER_ID_FORMAT
+    value: "MEM-[cy:yyyy]-[seq_family_member_id]"
   - name: EGOV_USER_HOST
     valueFrom:
       configMapKeyRef:

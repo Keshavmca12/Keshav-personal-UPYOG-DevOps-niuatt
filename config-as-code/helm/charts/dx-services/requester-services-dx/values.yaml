@@ -56,6 +56,21 @@ env: |
         name: egov-service-host
         key: egov-user
 
+  - name: EGOV_USER_AADHAAR_SEARCH_PATH
+    value: "/user/profile/aadhaar/_search"
+
+  - name: EGOV_USER_PROFILE_SEARCH_PATH
+    value: "/user/profile/_search"
+
+  - name: EGOV_USER_SEARCH_PATH
+    value: "/user/_search"
+
+  - name: EGOV_USER_CREATE_NOVALIDATE_PATH
+    value: "/user/users/_createnovalidate"
+
+  - name: EGOV_USER_AADHAAR_MARK_VERIFIED_PATH
+    value: "/user/profile/aadhaar/_markVerifiedAfterEkyc"
+
   - name: EPRAMAAN_REDIRECTURI
     value: "https://assamuat.niua.in/upyog-ui/citizen"
 
