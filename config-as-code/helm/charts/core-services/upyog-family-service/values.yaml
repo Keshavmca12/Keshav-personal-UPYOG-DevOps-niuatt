@@ -94,6 +94,15 @@ env: |
         key: requester-services-dx
   - name: REQUESTER_SERVICES_DX_VERIFY_OTP_PATH
     value: "/requester-services-dx/aadhaar/v1/_verifyOtp"
+  - name: EGOV_OTP_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-otp
+  - name: EGOV_OTP_CREATE_PATH
+    value: "/otp/v1/_create"
+  - name: EGOV_OTP_VALIDATE_PATH
+    value: "/otp/v1/_validate"
   - name: FAMILY_MDMS_MODULE
     value: "common-masters"
   - name: FAMILY_MDMS_RELATIONSHIP_MASTER
@@ -116,6 +125,12 @@ env: |
     value: "leave-ug-family-member"
   - name: FAMILY_KAFKA_ASSIGN_HOF_TOPIC
     value: "assign-ug-family-hof"
+  - name: KAFKA_TOPICS_NOTIFICATION_SMS
+    value: "egov.core.notification.sms"
+  - name: FAMILY_CONSENT_MOCK_ENABLED
+    value: "true"
+  - name: FAMILY_CONSENT_TOKEN_TTL_MINUTES
+    value: "15"
   - name: FAMILY_DEFAULT_OFFSET
     value: "0"
   - name: FAMILY_DEFAULT_LIMIT
