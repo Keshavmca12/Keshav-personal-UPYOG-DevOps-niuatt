@@ -141,7 +141,7 @@ env: |
     value: "esign.txnid"
 
   - name: EGOV_IDGEN_ACK_FORMAT
-    value: "PG_[cy:yyyy_MM_dd]_[SEQ_EG_PG_TXN]"
+    value: "PG-[cy:yyyy-MM-dd]-[SEQ_EG_PG_TXN]"
 
   - name: EGOV_USER_ENDPOINT
     value: "user/digilocker/oauth/token"
