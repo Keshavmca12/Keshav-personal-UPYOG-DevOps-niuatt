@@ -115,6 +115,12 @@ env: |
     value: "[?(@.active==true)]"
   - name: FAMILY_RELATIONSHIP_CACHE_TTL
     value: "86400000"
+  - name: FAMILY_MDMS_CONFIGURATION_MASTER
+    value: "FamilyConfiguration"
+  - name: FAMILY_MDMS_CONFIGURATION_FILTER
+    value: "[?(@.active==true)]"
+  - name: FAMILY_CONFIGURATION_CACHE_TTL
+    value: "86400000"
   - name: FAMILY_KAFKA_CREATE_TOPIC
     value: "save-ug-family"
   - name: FAMILY_KAFKA_UPDATE_TOPIC

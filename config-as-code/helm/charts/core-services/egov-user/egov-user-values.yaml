@@ -211,6 +211,14 @@ env: |
     value: "/family/v1/state/_jitProvision"
   - name: FAMILY_SERVICE_SEARCH_ENDPOINT
     value: "/family/v1/family/_search"
+  - name: FAMILY_MDMS_MODULE
+    value: "common-masters"
+  - name: FAMILY_MDMS_CONFIGURATION_MASTER
+    value: "FamilyConfiguration"
+  - name: FAMILY_MDMS_CONFIGURATION_FILTER
+    value: "[?(@.active==true)]"
+  - name: FAMILY_CONFIGURATION_CACHE_TTL
+    value: "86400000"
   - name: AADHAAR_MOCK_ENABLED
     value: "true"
   - name: EGOV_IDGEN_HOST
