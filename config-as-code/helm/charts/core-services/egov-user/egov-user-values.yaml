@@ -211,5 +211,30 @@ env: |
     value: "/family/v1/state/_jitProvision"
   - name: FAMILY_SERVICE_SEARCH_ENDPOINT
     value: "/family/v1/family/_search"
+  - name: FAMILY_MDMS_MODULE
+    value: "common-masters"
+  - name: FAMILY_MDMS_CONFIGURATION_MASTER
+    value: "FamilyConfiguration"
+  - name: FAMILY_MDMS_CONFIGURATION_FILTER
+    value: "[?(@.active==true)]"
+  - name: FAMILY_CONFIGURATION_CACHE_TTL
+    value: "86400000"
   - name: AADHAAR_MOCK_ENABLED
     value: "true"
+  - name: EGOV_IDGEN_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-idgen
+  - name: EGOV_IDGEN_PATH
+    value: "egov-idgen/id/_generate"
+  - name: EGOV_IDGEN_CITIZEN_ID_NAME
+    value: "user.citizen.id"
+  - name: EGOV_IDGEN_CITIZEN_ID_FORMAT
+    value: "CITIZEN-[cy:yyyy]-[seq_citizen_id]"
+  - name: EGOV_IDGEN_USER_DOC_ID_NAME
+    value: "user.document.id"
+  - name: EGOV_IDGEN_USER_DOC_ID_FORMAT
+    value: "DOC-[cy:yyyy]-[seq_user_doc_id]"
+  - name: EGOV_USER_OAUTH_TOKEN_ENDPOINT
+    value: "/user/oauth/token"

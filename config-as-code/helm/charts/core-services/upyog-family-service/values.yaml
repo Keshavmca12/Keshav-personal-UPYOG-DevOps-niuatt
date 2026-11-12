@@ -12,7 +12,7 @@ ingress:
 # Init Containers Configs
 initContainers:
   dbMigration:
-    enabled: false
+    enabled: true
     schemaTable: "ug_family_schema_version"
     image:
       repository: "upyog-family-service-db"
@@ -66,6 +66,10 @@ env: |
     value: "family.id"
   - name: EGOV_IDGEN_FAMILY_ID_FORMAT
     value: "FAM-[cy:yyyy]-[seq_family_id]"
+  - name: EGOV_IDGEN_MEMBER_ID_NAME
+    value: "family.member.id"
+  - name: EGOV_IDGEN_MEMBER_ID_FORMAT
+    value: "MEM-[cy:yyyy]-[seq_family_member_id]"
   - name: EGOV_USER_HOST
     valueFrom:
       configMapKeyRef:
@@ -111,6 +115,12 @@ env: |
     value: "[?(@.active==true)]"
   - name: FAMILY_RELATIONSHIP_CACHE_TTL
     value: "86400000"
+  - name: FAMILY_MDMS_CONFIGURATION_MASTER
+    value: "FamilyConfiguration"
+  - name: FAMILY_MDMS_CONFIGURATION_FILTER
+    value: "[?(@.active==true)]"
+  - name: FAMILY_CONFIGURATION_CACHE_TTL
+    value: "86400000"
   - name: FAMILY_KAFKA_CREATE_TOPIC
     value: "save-ug-family"
   - name: FAMILY_KAFKA_UPDATE_TOPIC
@@ -153,4 +163,15 @@ env: |
     value: "org.apache.kafka.common.serialization.StringSerializer"
   - name: SPRING_KAFKA_PRODUCER_VALUE_SERIALIZER
     value: "org.springframework.kafka.support.serializer.JsonSerializer"
+  - name: EGOV_USER_CREATE_PATH
+    value: "/user/citizen/_create"
+  - name: FAMILY_CONSENT_MOCK_FIXED_OTP
+    value: "123456"
+  - name: FAMILY_OTP_VERIFY_MAX_ATTEMPTS
+    value: "5"
+  - name: FAMILY_OTP_REFERENCE_TTL_MINUTES
+    value: "10"
+  - name: FAMILY_SMS_OTP_MESSAGE_TEMPLATE
+    value: "Your OTP to authorize joining your family in UPYOG is %s."
+
 
