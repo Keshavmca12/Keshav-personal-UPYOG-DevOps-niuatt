@@ -165,6 +165,8 @@ env: |
     value: "org.springframework.kafka.support.serializer.JsonSerializer"
   - name: EGOV_USER_CREATE_PATH
     value: "/user/citizen/_create"
+  - name: EGOV_USER_MEMBER_ASSET_SYNC_PATH
+    value: "/user/profile/_sync-member-assets"
   - name: FAMILY_CONSENT_MOCK_FIXED_OTP
     value: "123456"
   - name: FAMILY_OTP_VERIFY_MAX_ATTEMPTS
