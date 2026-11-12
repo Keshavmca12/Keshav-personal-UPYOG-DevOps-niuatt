@@ -17,6 +17,8 @@ healthChecks:
 heap: "-Xmx384m -Xms256m"
 # Env variables for the MCP server
 env: |
+  - name: SERVER_PORT
+    value: "8080"
   - name: UPYOG_GATEWAY_BASE_URL
     valueFrom:
       configMapKeyRef:
@@ -32,6 +34,14 @@ env: |
       secretKeyRef:
         name: upyog-mcp-server
         key: token-secret
+  - name: UPYOG_MCP_CONFIRMATION_TTL
+    value: "5m"
+  - name: UPYOG_MCP_READ_TIMEOUT
+    value: "8s"
+  - name: UPYOG_MCP_WRITE_TIMEOUT
+    value: "20s"
+  - name: UPYOG_MCP_REQUEST_INFO_API_ID
+    value: "Rainmaker"
   - name: REDIS_ENABLED
     value: "true"
   - name: REDIS_URI
