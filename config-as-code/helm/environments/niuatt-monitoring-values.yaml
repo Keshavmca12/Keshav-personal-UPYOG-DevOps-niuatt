@@ -1,4 +1,3 @@
-USER-SUPPLIED VALUES:
 additionalPrometheusRules:
 - groups:
   - name: KubernetesPodAlerts
@@ -254,7 +253,7 @@ alertmanager:
     receivers:
     - name: google-chat
       webhook_configs:
-      - url: http://calert.monitoring.svc:6000/dispatch
+      - url: http://calert.monitoring.svc:6000/dispatch?room_name=kafka
         send_resolved: true
     route:
       group_by:
@@ -488,7 +487,6 @@ global:
     pspEnabled: false
 grafana:
   additionalDataSources: []
-  adminPassword: prom-operator
   defaultDashboardsEditable: true
   defaultDashboardsEnabled: true
   defaultDashboardsTimezone: utc

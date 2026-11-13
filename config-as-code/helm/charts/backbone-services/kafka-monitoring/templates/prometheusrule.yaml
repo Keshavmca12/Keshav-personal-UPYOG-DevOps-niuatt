@@ -11,7 +11,7 @@ spec:
   - name: kafka-broker
     rules:
     - alert: KafkaBrokerDown
-      expr: up{namespace="{{ .Values.kafkaNamespace }}", service!~".*kafka-connect.*"} == 0
+      expr: absent(up{namespace="{{ .Values.kafkaNamespace }}", service=~".*-jmx-metrics"}) or up{namespace="{{ .Values.kafkaNamespace }}", service=~".*-jmx-metrics"} == 0
       for: 3m
       labels:
         severity: critical
@@ -94,7 +94,7 @@ spec:
         summary: "Kafka consumer lag is growing ({{ "{{ $labels.consumergroup }}" }})"
         description: "Consumer group {{ "{{ $labels.consumergroup }}" }} lag grew by more than {{ .Values.prometheusRule.thresholds.consumerLagGrowing }} over the last hour."
     - alert: KafkaExporterDown
-      expr: up{namespace="{{ .Values.exporterNamespace }}"} == 0
+      expr: absent(up{namespace="{{ .Values.exporterNamespace }}", service="prometheus-kafka-exporter"}) or up{namespace="{{ .Values.exporterNamespace }}", service="prometheus-kafka-exporter"} == 0
       for: 5m
       labels:
         severity: critical

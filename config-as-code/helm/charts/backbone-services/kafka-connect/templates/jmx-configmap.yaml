@@ -12,5 +12,12 @@ data:
     lowercaseOutputName: true
     lowercaseOutputLabelNames: true
     ssl: false
+    whitelistObjectNames:
+      - "kafka.connect:type=connect-worker-metrics"
+      - "kafka.connect:type=connect-worker-rebalance-metrics"
+      - "kafka.connect:type=connect-metrics"
+      - "java.lang:type=Memory"
+      - "java.lang:type=GarbageCollector,*"
+      - "java.lang:type=OperatingSystem"
     rules:
       - pattern: ".*"
