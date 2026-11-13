@@ -175,5 +175,7 @@ env: |
     value: "10"
   - name: FAMILY_SMS_OTP_MESSAGE_TEMPLATE
     value: "Your OTP to authorize joining your family in UPYOG is %s."
-
-
+  - name: FAMILY_MEMBER_ASSET_SYNC_FAIL_ON_ERROR
+    value: "true"
+  - name: FAMILY_MEMBER_VERIFICATION_MANDATORY_FOR_ALL
+    value: "false"
