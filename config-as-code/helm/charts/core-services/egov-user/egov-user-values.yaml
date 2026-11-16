@@ -238,9 +238,3 @@ env: |
     value: "DOC-[cy:yyyy]-[seq_user_doc_id]"
   - name: EGOV_USER_OAUTH_TOKEN_ENDPOINT
     value: "/user/oauth/token"
-  - name: USER_SYSTEM_ACTOR_ID
-    value: "1"
-  - name: USER_SYSTEM_ACTOR_UUID
-    value: "SYSTEM"
-  - name: USER_MEMBER_ASSET_SYNC_REQUIRE_CALLER
-    value: "false"
