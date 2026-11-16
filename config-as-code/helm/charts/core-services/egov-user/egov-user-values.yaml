@@ -230,11 +230,9 @@ env: |
     value: "egov-idgen/id/_generate"
   - name: EGOV_IDGEN_CITIZEN_ID_NAME
     value: "user.citizen.id"
-  - name: EGOV_IDGEN_CITIZEN_ID_FORMAT
-    value: "CITIZEN-[cy:yyyy]-[seq_citizen_id]"
   - name: EGOV_IDGEN_USER_DOC_ID_NAME
     value: "user.document.id"
-  - name: EGOV_IDGEN_USER_DOC_ID_FORMAT
-    value: "DOC-[cy:yyyy]-[seq_user_doc_id]"
+  - name: EGOV_IDGEN_RURAL_PROPERTY_ID_NAME
+    value: "rural.property.id"
   - name: EGOV_USER_OAUTH_TOKEN_ENDPOINT
     value: "/user/oauth/token"
