@@ -64,12 +64,8 @@ env: |
     value: "/egov-idgen/id/_generate"
   - name: EGOV_IDGEN_FAMILY_ID_NAME
     value: "family.id"
-  - name: EGOV_IDGEN_FAMILY_ID_FORMAT
-    value: "FAM-[cy:yyyy]-[seq_family_id]"
   - name: EGOV_IDGEN_MEMBER_ID_NAME
     value: "family.member.id"
-  - name: EGOV_IDGEN_MEMBER_ID_FORMAT
-    value: "MEM-[cy:yyyy]-[seq_family_member_id]"
   - name: EGOV_USER_HOST
     valueFrom:
       configMapKeyRef:
@@ -165,6 +161,8 @@ env: |
     value: "org.springframework.kafka.support.serializer.JsonSerializer"
   - name: EGOV_USER_CREATE_PATH
     value: "/user/citizen/_create"
+  - name: EGOV_USER_MEMBER_ASSET_SYNC_PATH
+    value: "/user/profile/_sync-member-assets"
   - name: FAMILY_CONSENT_MOCK_FIXED_OTP
     value: "123456"
   - name: FAMILY_OTP_VERIFY_MAX_ATTEMPTS
@@ -173,5 +171,7 @@ env: |
     value: "10"
   - name: FAMILY_SMS_OTP_MESSAGE_TEMPLATE
     value: "Your OTP to authorize joining your family in UPYOG is %s."
-
-
+  - name: FAMILY_MEMBER_ASSET_SYNC_FAIL_ON_ERROR
+    value: "true"
+  - name: FAMILY_MEMBER_VERIFICATION_MANDATORY_FOR_ALL
+    value: "false"
