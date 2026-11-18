@@ -230,11 +230,29 @@ env: |
     value: "egov-idgen/id/_generate"
   - name: EGOV_IDGEN_CITIZEN_ID_NAME
     value: "user.citizen.id"
-  - name: EGOV_IDGEN_CITIZEN_ID_FORMAT
-    value: "CITIZEN-[cy:yyyy]-[seq_citizen_id]"
   - name: EGOV_IDGEN_USER_DOC_ID_NAME
     value: "user.document.id"
-  - name: EGOV_IDGEN_USER_DOC_ID_FORMAT
-    value: "DOC-[cy:yyyy]-[seq_user_doc_id]"
+  - name: EGOV_IDGEN_RURAL_PROPERTY_ID_NAME
+    value: "rural.property.id"
   - name: EGOV_USER_OAUTH_TOKEN_ENDPOINT
     value: "/user/oauth/token"
+  - name: MDMS_INCOME_IDENTIFIER_TYPE_ENABLED
+    value: "true"
+  - name: MDMS_INCOME_IDENTIFIER_TYPE_MODULENAME
+    value: "common-masters"
+  - name: MDMS_INCOME_IDENTIFIER_TYPE_MASTERNAME
+    value: "IncomeIdentifier"
+  - name: MDMS_INCOME_IDENTIFIER_TYPE_FILTER
+    value: "[?(@.active==true)]"
+  - name: INCOME_IDENTIFIER_TYPES_ALLOWED
+    value: "PAN,TAN,GSTIN"
+  - name: INCOME_IDENTIFIER_TYPE_CACHE_TTL_MILLIS
+    value: "300000"
+  - name: EGOV_ASSET_PRIVILEGED_ROLES
+    value: "EMPLOYEE,SYSTEM,INTERNAL_MICROSERVICE_ROLE,SUPERUSER,ADMIN,CSC_OPERATOR"
+  - name: EGOV_ASSET_SEARCH_DEFAULT_LIMIT
+    value: "50"
+  - name: EGOV_ASSET_SEARCH_MAX_LIMIT
+    value: "100"
+  - name: EGOV_ASSET_SEARCH_DEFAULT_OFFSET
+    value: "0"
