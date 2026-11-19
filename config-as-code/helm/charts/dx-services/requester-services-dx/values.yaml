@@ -129,11 +129,89 @@ env: |
   - name: AADHAAR_OTP_MAX_ATTEMPTS
     value: "3"
 
+  - name: TAN_VERIFICATION_MOCK_ENABLED
+    value: "true"
+
+  - name: TAN_VERIFICATION_MOCK_RECORDS_PATH
+    value: "mock/tan-mock-records.json"
+
+  - name: TAN_VERIFICATION_BASE_URL
+    value: "https://uatservices.incometax.gov.in/services/auth/v0.1/"
+
+  - name: TAN_VERIFICATION_PATH
+    value: "tan/verify"
+
+  - name: TAN_VERIFICATION_CLIENT_ID
+    value: ""
+
+  - name: TAN_VERIFICATION_CLIENT_SECRET
+    value: ""
+
+  - name: TAN_VERIFICATION_CONNECT_TIMEOUT
+    value: "5000"
+
+  - name: TAN_VERIFICATION_READ_TIMEOUT
+    value: "10000"
+
+  - name: PAN_VERIFICATION_MOCK_ENABLED
+    value: "true"
+
+  - name: PAN_VERIFICATION_MOCK_RECORDS_PATH
+    value: "mock/pan-mock-records.json"
+
+  - name: PAN_VERIFICATION_BASE_URL
+    value: "https://uatservices.incometax.gov.in/services/auth/v0.1/"
+
+  - name: PAN_VERIFICATION_PATH
+    value: "pan/verify"
+
+  - name: PAN_VERIFICATION_CLIENT_ID
+    value: ""
+
+  - name: PAN_VERIFICATION_CLIENT_SECRET
+    value: ""
+
+  - name: PAN_VERIFICATION_CONNECT_TIMEOUT
+    value: "5000"
+
+  - name: PAN_VERIFICATION_READ_TIMEOUT
+    value: "10000"
+
+  - name: GST_VERIFICATION_MOCK_ENABLED
+    value: "true"
+
+  - name: GST_VERIFICATION_MOCK_RECORDS_PATH
+    value: "mock/gst-mock-records.json"
+
+  - name: GST_VERIFICATION_BASE_URL
+    value: "https://taxpayer.irisgst.com/"
+
+  - name: GST_VERIFICATION_PATH
+    value: "api/search"
+
+  - name: GST_VERIFICATION_API_KEY
+    value: ""
+
+  - name: GST_VERIFICATION_CONNECT_TIMEOUT
+    value: "5000"
+
+  - name: GST_VERIFICATION_READ_TIMEOUT
+    value: "10000"
+
   - name: EGOV_ENC_HOST
     valueFrom:
       configMapKeyRef:
         name: egov-service-host
         key: egov-enc-service
+
+  - name: EGOV_MDMS_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-mdms-service
+
+  - name: EGOV_MDMS_SEARCH_ENDPOINT
+    value: "egov-mdms-service/v1/_search"
 
   - name: EGOV_ENC_ENCRYPT_ENDPOINT
     value: "egov-enc-service/crypto/v1/_encrypt"
