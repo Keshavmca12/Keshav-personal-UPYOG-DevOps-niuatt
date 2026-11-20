@@ -153,6 +153,9 @@ env: |
   - name: TAN_VERIFICATION_READ_TIMEOUT
     value: "10000"
 
+  - name: TAN_VERIFICATION_MOCK_SYNTHESIZE_UNKNOWN
+    value: "false"
+
   - name: PAN_VERIFICATION_MOCK_ENABLED
     value: "true"
 
@@ -177,6 +180,9 @@ env: |
   - name: PAN_VERIFICATION_READ_TIMEOUT
     value: "10000"
 
+  - name: PAN_VERIFICATION_MOCK_SYNTHESIZE_UNKNOWN
+    value: "false"
+
   - name: GST_VERIFICATION_MOCK_ENABLED
     value: "true"
 
@@ -198,6 +204,9 @@ env: |
   - name: GST_VERIFICATION_READ_TIMEOUT
     value: "10000"
 
+  - name: GST_VERIFICATION_MOCK_SYNTHESIZE_UNKNOWN
+    value: "false"
+
   - name: EGOV_ENC_HOST
     valueFrom:
       configMapKeyRef:
@@ -212,6 +221,21 @@ env: |
 
   - name: EGOV_MDMS_SEARCH_ENDPOINT
     value: "egov-mdms-service/v1/_search"
+
+  - name: MDMS_VERIFICATION_MODULE
+    value: "common-masters"
+
+  - name: MDMS_VERIFICATION_MASTER
+    value: "VerificationConfiguration"
+
+  - name: MDMS_VERIFICATION_CACHE_TTL_SECONDS
+    value: "300"
+
+  - name: MDMS_GENDER_MODULE
+    value: "common-masters"
+
+  - name: MDMS_GENDER_MASTER
+    value: "GenderType"
 
   - name: EGOV_ENC_ENCRYPT_ENDPOINT
     value: "egov-enc-service/crypto/v1/_encrypt"
