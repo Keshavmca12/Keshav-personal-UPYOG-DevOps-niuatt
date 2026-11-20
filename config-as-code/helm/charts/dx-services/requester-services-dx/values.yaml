@@ -136,12 +136,14 @@ env: |
   - name: TAN_VERIFICATION_MOCK_RECORDS_PATH
     value: "mock/tan-mock-records.json"
 
+  # Placeholder dummy URL for development/testing; configure live vendor URL per environment
   - name: TAN_VERIFICATION_BASE_URL
-    value: "https://uatservices.incometax.gov.in/services/auth/v0.1/"
+    value: "https://dummy-itd-tan-services.gov.in/services/auth/v0.1/"
 
   - name: TAN_VERIFICATION_PATH
     value: "tan/verify"
 
+  # Placeholder empty credentials; to be populated via secretKeyRef from K8s secrets once live credentials are provisioned
   - name: TAN_VERIFICATION_CLIENT_ID
     value: ""
 
@@ -164,12 +166,14 @@ env: |
   - name: PAN_VERIFICATION_MOCK_RECORDS_PATH
     value: "mock/pan-mock-records.json"
 
+  # Placeholder dummy URL for development/testing; configure live vendor URL per environment
   - name: PAN_VERIFICATION_BASE_URL
-    value: "https://uatservices.incometax.gov.in/services/auth/v0.1/"
+    value: "https://dummy-itd-pan-services.gov.in/services/auth/v0.1/"
 
   - name: PAN_VERIFICATION_PATH
     value: "pan/verify"
 
+  # Placeholder empty credentials; to be populated via secretKeyRef from K8s secrets once live credentials are provisioned
   - name: PAN_VERIFICATION_CLIENT_ID
     value: ""
 
@@ -192,12 +196,14 @@ env: |
   - name: GST_VERIFICATION_MOCK_RECORDS_PATH
     value: "mock/gst-mock-records.json"
 
+  # Placeholder dummy URL for development/testing; configure live vendor URL per environment
   - name: GST_VERIFICATION_BASE_URL
-    value: "https://taxpayer.irisgst.com/"
+    value: "https://dummy-taxpayer.irisgst.com/"
 
   - name: GST_VERIFICATION_PATH
     value: "api/search"
 
+  # Placeholder empty credentials; to be populated via secretKeyRef from K8s secrets once live credentials are provisioned
   - name: GST_VERIFICATION_API_KEY
     value: ""
 
