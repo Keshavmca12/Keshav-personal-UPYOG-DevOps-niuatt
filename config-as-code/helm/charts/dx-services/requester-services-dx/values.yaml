@@ -129,8 +129,9 @@ env: |
   - name: AADHAAR_OTP_MAX_ATTEMPTS
     value: "3"
 
+  # Kept true for now because real APIs are not available right now; set to false in production once real APIs are configured
   - name: TAN_VERIFICATION_MOCK_ENABLED
-    value: "false"
+    value: "true"
 
   - name: TAN_VERIFICATION_MOCK_RECORDS_PATH
     value: "mock/tan-mock-records.json"
@@ -156,8 +157,9 @@ env: |
   - name: TAN_VERIFICATION_MOCK_SYNTHESIZE_UNKNOWN
     value: "false"
 
+  # Kept true for now because real APIs are not available right now; set to false in production once real APIs are configured
   - name: PAN_VERIFICATION_MOCK_ENABLED
-    value: "false"
+    value: "true"
 
   - name: PAN_VERIFICATION_MOCK_RECORDS_PATH
     value: "mock/pan-mock-records.json"
@@ -183,8 +185,9 @@ env: |
   - name: PAN_VERIFICATION_MOCK_SYNTHESIZE_UNKNOWN
     value: "false"
 
+  # Kept true for now because real APIs are not available right now; set to false in production once real APIs are configured
   - name: GST_VERIFICATION_MOCK_ENABLED
-    value: "false"
+    value: "true"
 
   - name: GST_VERIFICATION_MOCK_RECORDS_PATH
     value: "mock/gst-mock-records.json"
