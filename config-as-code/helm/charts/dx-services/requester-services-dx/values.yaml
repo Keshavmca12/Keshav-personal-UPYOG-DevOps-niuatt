@@ -32,6 +32,9 @@ env: |
   - name: SERVER_PORT
     value: "8080"
 
+  - name: APP_TIMEZONE
+    value: "Asia/Kolkata"
+
   - name: SPRING_REDIS_HOST
     value: redis.backbone
 
