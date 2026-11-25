@@ -20,6 +20,7 @@ initContainers:
 # Container Configs
 image:
   repository: "egov-user"
+# Urban property OTP session registry supports Redis distributed cache with in-memory fallback; keep replicas: "1" if running without Redis
 replicas: "1"
 healthChecks:
   enabled: true
@@ -265,8 +266,6 @@ env: |
     value: "property-services/property/_search"
   - name: PROPERTY_OTP_FIXED_ENABLED
     value: "false"
-  - name: PROPERTY_OTP_FIXED_VALUE
-    value: "123456"
   - name: PROPERTY_OTP_REFERENCE_TTL_MS
     value: "900000"
   - name: PROPERTY_OTP_VERIFY_MAX_ATTEMPTS
