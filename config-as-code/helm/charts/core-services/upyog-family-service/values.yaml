@@ -145,7 +145,7 @@ env: |
   - name: FAMILY_MAX_LIMIT
     value: "100"
   - name: SPRINGDOC_SWAGGER_UI_ENABLED
-    value: "false"
+    value: "true"
   - name: SPRINGDOC_API_DOCS_PATH
     value: "/v3/api-docs"
   - name: SPRINGDOC_SWAGGER_UI_PATH
