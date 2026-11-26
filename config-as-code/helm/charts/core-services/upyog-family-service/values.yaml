@@ -168,6 +168,8 @@ env: |
     value: "/user/citizen/_create"
   - name: EGOV_USER_MEMBER_ASSET_SYNC_PATH
     value: "/user/profile/_sync-member-assets"
+  - name: EGOV_USER_PROPERTY_CONSENT_VALIDATE_PATH
+    value: "/user/v1/urban-property/consent/_validate"
   - name: FAMILY_CONSENT_MOCK_FIXED_OTP
     value: "123456"
   - name: FAMILY_OTP_VERIFY_MAX_ATTEMPTS

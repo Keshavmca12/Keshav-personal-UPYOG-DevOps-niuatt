@@ -20,6 +20,7 @@ initContainers:
 # Container Configs
 image:
   repository: "egov-user"
+# Urban property OTP session registry supports Redis distributed cache and atomic lockout; safe for multi-pod replicas when Redis is enabled
 replicas: "1"
 healthChecks:
   enabled: true
@@ -250,9 +251,30 @@ env: |
     value: "300000"
   - name: EGOV_ASSET_PRIVILEGED_ROLES
     value: "EMPLOYEE,SYSTEM,INTERNAL_MICROSERVICE_ROLE,SUPERUSER,ADMIN,CSC_OPERATOR"
+  - name: EGOV_FAMILY_PRIVILEGED_ROLES
+    value: "FAMILY_APPROVER,FAMILY_VIEWER,SUPERUSER,SYSTEM,INTERNAL_MICROSERVICE_ROLE"
   - name: EGOV_ASSET_SEARCH_DEFAULT_LIMIT
     value: "50"
   - name: EGOV_ASSET_SEARCH_MAX_LIMIT
     value: "100"
   - name: EGOV_ASSET_SEARCH_DEFAULT_OFFSET
     value: "0"
+  - name: PROPERTY_SERVICE_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: property-services
+  - name: PROPERTY_SERVICE_SEARCH_ENDPOINT
+    value: "property-services/property/_search"
+  - name: PROPERTY_SERVICE_SYSTEM_ROLE
+    value: "INTERNAL_MICROSERVICE_ROLE"
+  - name: PROPERTY_OTP_FIXED_ENABLED
+    value: "false"
+  - name: PROPERTY_OTP_REFERENCE_TTL_MS
+    value: "900000"
+  - name: PROPERTY_OTP_VERIFY_MAX_ATTEMPTS
+    value: "3"
+  - name: PROPERTY_CONSENT_TOKEN_TTL_MS
+    value: "900000"
+  - name: EGOV_SERVICES_OTP_CREATE_OTP
+    value: "otp/v1/_create"
