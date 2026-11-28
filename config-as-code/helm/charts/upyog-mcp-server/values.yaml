@@ -1,0 +1,55 @@
+# Labels (Using an independent group instead of "core")
+labels:
+  app: "upyog-mcp-server"
+  group: "mcp-server"
+# Dynamic Routing through Gateway
+ingress:
+  enabled: true
+  zuul: true
+  context: "upyog-mcp-server"
+image:
+  repository: "upyog-mcp-server"
+replicas: "1"
+healthChecks:
+  enabled: true
+  livenessProbePath: "/actuator/health/liveness"
+  readinessProbePath: "/actuator/health/readiness"
+heap: "-Xmx384m -Xms256m"
+# Env variables for the MCP server
+env: |
+  - name: SERVER_PORT
+    value: "8080"
+  - name: UPYOG_GATEWAY_BASE_URL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-config
+        key: egov-services-fqdn-name
+  - name: UPYOG_UI_BASE_URL
+    valueFrom:
+      configMapKeyRef:
+        name: egov-config
+        key: egov-services-fqdn-name
+  - name: UPYOG_MCP_TOKEN_SECRET
+    valueFrom:
+      secretKeyRef:
+        name: upyog-mcp-server
+        key: token-secret
+  - name: UPYOG_MCP_CONFIRMATION_TTL
+    value: "5m"
+  - name: UPYOG_MCP_READ_TIMEOUT
+    value: "8s"
+  - name: UPYOG_MCP_WRITE_TIMEOUT
+    value: "20s"
+  - name: UPYOG_MCP_REQUEST_INFO_API_ID
+    value: "Rainmaker"
+  - name: REDIS_ENABLED
+    value: "true"
+  - name: REDIS_URI
+    value: redis.backbone
+  - name: UPYOG_MCP_TRUST_GATEWAY_IDENTITY
+    value: "true"
+  - name: UPYOG_MCP_USER_SESSION_TENANT_ID
+    valueFrom:
+      configMapKeyRef:
+        name: egov-config
+        key: egov-state-level-tenant-id

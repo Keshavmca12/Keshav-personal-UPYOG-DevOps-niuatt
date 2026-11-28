@@ -1,0 +1,178 @@
+# Common Labels
+labels:
+  app: "upyog-family-service"
+  group: "rainmaker"
+
+# Ingress Configs
+ingress:
+  enabled: true
+  zuul: true
+  context: "family"
+
+# Init Containers Configs
+initContainers:
+  dbMigration:
+    enabled: true
+    schemaTable: "ug_family_schema_version"
+    image:
+      repository: "upyog-family-service-db"
+
+# Container Configs
+image:
+  repository: "upyog-family-service"
+replicas: "1"
+healthChecks:
+  enabled: true
+  livenessProbePath: "/family/health"
+  readinessProbePath: "/family/health"
+appType: "java-spring"
+tracing-enabled: true
+heap: "-Xmx384m -Xms256m"
+java-args: "-Dspring.profiles.active=monitoring"
+
+# Additional Container Envs
+env: |
+  {{- if index .Values "global" "tracer-errors-provideexceptionindetails" }}
+  - name: TRACER_ERRORS_PROVIDEEXCEPTIONINDETAILS
+    valueFrom:
+      configMapKeyRef:
+        name: egov-config
+        key: tracer-errors-provideexceptionindetails
+  {{- end }}
+  - name: SERVER_PORT
+    value: "8080"
+  - name: SERVER_SERVLET_CONTEXT_PATH
+    value: "/family"
+  - name: JAVA_OPTS
+    value: {{ index .Values "heap" | quote }}
+  - name: JAVA_ARGS
+    value: {{ index .Values "java-args" | quote }}
+  - name: SECURITY_BASIC_ENABLED
+    value: "false"
+  - name: MANAGEMENT_SECURITY_ENABLED
+    value: "false"
+  - name: EGOV_IDGEN_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-idgen
+  - name: EGOV_IDGEN_PATH
+    value: "/egov-idgen/id/_generate"
+  - name: EGOV_IDGEN_FAMILY_ID_NAME
+    value: "family.id"
+  - name: EGOV_IDGEN_MEMBER_ID_NAME
+    value: "family.member.id"
+  - name: EGOV_WORKFLOW_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-workflow-v2 
+  - name: EGOV_USER_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-user
+  - name: EGOV_USER_SEARCH_PATH
+    value: "/user/_search"
+  - name: EGOV_FILESTORE_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-filestore
+  - name: EGOV_FILESTORE_URL_PATH
+    value: "/filestore/v1/files/url"
+  - name: EGOV_MDMS_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-mdms-service
+  - name: EGOV_MDMS_SEARCH_PATH
+    value: "/egov-mdms-service/v1/_search"
+  - name: REQUESTER_SERVICES_DX_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: requester-services-dx
+  - name: REQUESTER_SERVICES_DX_VERIFY_OTP_PATH
+    value: "/requester-services-dx/aadhaar/v1/_verifyOtp"
+  - name: EGOV_OTP_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-otp
+  - name: EGOV_OTP_CREATE_PATH
+    value: "/otp/v1/_create"
+  - name: EGOV_OTP_VALIDATE_PATH
+    value: "/otp/v1/_validate"
+  - name: FAMILY_MDMS_MODULE
+    value: "common-masters"
+  - name: FAMILY_MDMS_RELATIONSHIP_MASTER
+    value: "FamilyRelationship"
+  - name: FAMILY_MDMS_RELATIONSHIP_FILTER
+    value: "[?(@.active==true)]"
+  - name: FAMILY_RELATIONSHIP_CACHE_TTL
+    value: "86400000"
+  - name: FAMILY_MDMS_CONFIGURATION_MASTER
+    value: "FamilyConfiguration"
+  - name: FAMILY_MDMS_CONFIGURATION_FILTER
+    value: "[?(@.active==true)]"
+  - name: FAMILY_CONFIGURATION_CACHE_TTL
+    value: "86400000"
+  - name: FAMILY_KAFKA_CREATE_TOPIC
+    value: "save-ug-family"
+  - name: FAMILY_KAFKA_UPDATE_TOPIC
+    value: "update-ug-family"
+  - name: FAMILY_KAFKA_SPLIT_TOPIC
+    value: "split-ug-family"
+  - name: FAMILY_KAFKA_MERGE_TOPIC
+    value: "merge-ug-family"
+  - name: FAMILY_KAFKA_ADD_MEMBER_TOPIC
+    value: "add-ug-family-member"
+  - name: FAMILY_KAFKA_LEAVE_FAMILY_TOPIC
+    value: "leave-ug-family-member"
+  - name: FAMILY_KAFKA_ASSIGN_HOF_TOPIC
+    value: "assign-ug-family-hof"
+  - name: KAFKA_TOPICS_NOTIFICATION_SMS
+    value: "egov.core.notification.sms"
+  - name: FAMILY_CONSENT_MOCK_ENABLED
+    value: "true"
+  - name: FAMILY_CONSENT_TOKEN_TTL_MINUTES
+    value: "15"
+  - name: FAMILY_DEFAULT_OFFSET
+    value: "0"
+  - name: FAMILY_DEFAULT_LIMIT
+    value: "10"
+  - name: FAMILY_MAX_LIMIT
+    value: "100"
+  - name: SPRINGDOC_SWAGGER_UI_ENABLED
+    value: "true"
+  - name: SPRINGDOC_API_DOCS_PATH
+    value: "/v3/api-docs"
+  - name: SPRINGDOC_SWAGGER_UI_PATH
+    value: "/swagger-ui.html"
+  - name: SPRING_FLYWAY_TABLE
+    value: "ug_family_schema_version"
+  - name: SPRING_KAFKA_CONSUMER_GROUP_ID
+    value: "upyog-family-service"
+  - name: SPRING_KAFKA_PRODUCER_KEY_SERIALIZER
+    value: "org.apache.kafka.common.serialization.StringSerializer"
+  - name: SPRING_KAFKA_PRODUCER_VALUE_SERIALIZER
+    value: "org.springframework.kafka.support.serializer.JsonSerializer"
+  - name: EGOV_USER_CREATE_PATH
+    value: "/user/citizen/_create"
+  - name: EGOV_USER_MEMBER_ASSET_SYNC_PATH
+    value: "/user/profile/_sync-member-assets"
+  - name: EGOV_USER_PROPERTY_CONSENT_VALIDATE_PATH
+    value: "/user/v1/urban-property/consent/_validate"
+  - name: FAMILY_CONSENT_MOCK_FIXED_OTP
+    value: "123456"
+  - name: FAMILY_OTP_VERIFY_MAX_ATTEMPTS
+    value: "5"
+  - name: FAMILY_OTP_REFERENCE_TTL_MINUTES
+    value: "10"
+  - name: FAMILY_SMS_OTP_MESSAGE_TEMPLATE
+    value: "Your OTP to authorize joining your family in UPYOG is %s."
+  - name: FAMILY_MEMBER_ASSET_SYNC_FAIL_ON_ERROR
+    value: "true"
+  - name: FAMILY_MEMBER_VERIFICATION_MANDATORY_FOR_ALL
+    value: "false"

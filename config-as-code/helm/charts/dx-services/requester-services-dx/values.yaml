@@ -32,6 +32,18 @@ env: |
   - name: SERVER_PORT
     value: "8080"
 
+  - name: SPRING_REDIS_HOST
+    value: redis.backbone
+
+  - name: SPRING_REDIS_PORT
+    value: "6379"
+    
+  - name: SPRING_DATA_REDIS_HOST
+    value: redis.backbone
+
+  - name: SPRING_DATA_REDIS_PORT
+    value: "6379"
+
   - name: JAVA_ARGS
     value: {{ index .Values "java-args" | quote }}
 
@@ -43,6 +55,34 @@ env: |
       configMapKeyRef:
         name: egov-service-host
         key: egov-user
+
+  - name: EGOV_USER_AADHAAR_SEARCH_PATH
+    value: "/user/profile/aadhaar/_search"
+
+  - name: EGOV_USER_PROFILE_SEARCH_PATH
+    value: "/user/profile/_search"
+
+  - name: EGOV_USER_SEARCH_PATH
+    value: "/user/_search"
+
+  - name: EGOV_USER_CREATE_NOVALIDATE_PATH
+    value: "/user/users/_createnovalidate"
+
+  - name: EGOV_USER_AADHAAR_MARK_VERIFIED_PATH
+    value: "/user/profile/aadhaar/_markVerifiedAfterEkyc"
+
+  # Supports Aadhaar verifyOtp familyId resolution for companion UPYOG-NIUA#1988 (https://github.com/niua-org/UPYOG-NIUA/pull/1988).
+  # Requires key 'upyog-family-service' in ConfigMap 'egov-service-host' in every environment that deploys this chart.
+  # Env names match Spring relaxed binding for family.service.host and family.service.search.endpoint.
+  - name: FAMILY_SERVICE_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: upyog-family-service
+
+  # Path intentionally has no leading slash (consistent with EGOV_IDGEN_*, FILESTORE_* chart conventions); Java client normalizes host trailing slash before join.
+  - name: FAMILY_SERVICE_SEARCH_ENDPOINT
+    value: "family/v1/family/_search"
 
   - name: EPRAMAAN_REDIRECTURI
     value: "https://assamuat.niua.in/upyog-ui/citizen"
@@ -58,3 +98,190 @@ env: |
 
   - name: EPRAMAAN_LOGOUTURI
     value: "https://epstg.meripehchaan.gov.in/openid/jwt/processOIDCSLORequest.do"
+
+  - name: AADHAAR_GATEWAY_MOCK_ENABLED
+    value: "true"
+
+  - name: AADHAAR_GATEWAY_BASE_URL
+    value: "https://api.sandbox.co.in"
+
+  - name: AADHAAR_GATEWAY_SEND_OTP_PATH
+    value: "/kyc/aadhaar/okyc/otp"
+
+  - name: AADHAAR_GATEWAY_VERIFY_OTP_PATH
+    value: "/kyc/aadhaar/okyc/otp/verify"
+
+  - name: AADHAAR_GATEWAY_API_KEY
+    value: ""
+
+  - name: AADHAAR_GATEWAY_API_SECRET
+    value: ""
+
+  - name: AADHAAR_GATEWAY_API_VERSION
+    value: "1.0"
+
+  - name: AADHAAR_GATEWAY_CONNECT_TIMEOUT
+    value: "5000"
+
+  - name: AADHAAR_GATEWAY_READ_TIMEOUT
+    value: "10000"
+
+  - name: AADHAAR_OTP_MAX_ATTEMPTS
+    value: "3"
+
+  # Kept true for now because real APIs are not available right now; set to false in production once real APIs are configured
+  - name: TAN_VERIFICATION_MOCK_ENABLED
+    value: "true"
+
+  - name: TAN_VERIFICATION_MOCK_RECORDS_PATH
+    value: "mock/tan-mock-records.json"
+
+  # Placeholder dummy URL for development/testing; configure live vendor URL per environment
+  - name: TAN_VERIFICATION_BASE_URL
+    value: "https://dummy-itd-tan-services.gov.in/services/auth/v0.1/"
+
+  - name: TAN_VERIFICATION_PATH
+    value: "tan/verify"
+
+  # Placeholder empty credentials; to be populated via secretKeyRef from K8s secrets once live credentials are provisioned
+  - name: TAN_VERIFICATION_CLIENT_ID
+    value: ""
+
+  - name: TAN_VERIFICATION_CLIENT_SECRET
+    value: ""
+
+  - name: TAN_VERIFICATION_CONNECT_TIMEOUT
+    value: "5000"
+
+  - name: TAN_VERIFICATION_READ_TIMEOUT
+    value: "10000"
+
+  - name: TAN_VERIFICATION_MOCK_SYNTHESIZE_UNKNOWN
+    value: "false"
+
+  # Kept true for now because real APIs are not available right now; set to false in production once real APIs are configured
+  - name: PAN_VERIFICATION_MOCK_ENABLED
+    value: "true"
+
+  - name: PAN_VERIFICATION_MOCK_RECORDS_PATH
+    value: "mock/pan-mock-records.json"
+
+  # Placeholder dummy URL for development/testing; configure live vendor URL per environment
+  - name: PAN_VERIFICATION_BASE_URL
+    value: "https://dummy-itd-pan-services.gov.in/services/auth/v0.1/"
+
+  - name: PAN_VERIFICATION_PATH
+    value: "pan/verify"
+
+  # Placeholder empty credentials; to be populated via secretKeyRef from K8s secrets once live credentials are provisioned
+  - name: PAN_VERIFICATION_CLIENT_ID
+    value: ""
+
+  - name: PAN_VERIFICATION_CLIENT_SECRET
+    value: ""
+
+  - name: PAN_VERIFICATION_CONNECT_TIMEOUT
+    value: "5000"
+
+  - name: PAN_VERIFICATION_READ_TIMEOUT
+    value: "10000"
+
+  - name: PAN_VERIFICATION_MOCK_SYNTHESIZE_UNKNOWN
+    value: "false"
+
+  # Kept true for now because real APIs are not available right now; set to false in production once real APIs are configured
+  - name: GST_VERIFICATION_MOCK_ENABLED
+    value: "true"
+
+  - name: GST_VERIFICATION_MOCK_RECORDS_PATH
+    value: "mock/gst-mock-records.json"
+
+  # Placeholder dummy URL for development/testing; configure live vendor URL per environment
+  - name: GST_VERIFICATION_BASE_URL
+    value: "https://dummy-taxpayer.irisgst.com/"
+
+  - name: GST_VERIFICATION_PATH
+    value: "api/search"
+
+  # Placeholder empty credentials; to be populated via secretKeyRef from K8s secrets once live credentials are provisioned
+  - name: GST_VERIFICATION_API_KEY
+    value: ""
+
+  - name: GST_VERIFICATION_CONNECT_TIMEOUT
+    value: "5000"
+
+  - name: GST_VERIFICATION_READ_TIMEOUT
+    value: "10000"
+
+  - name: GST_VERIFICATION_MOCK_SYNTHESIZE_UNKNOWN
+    value: "false"
+
+  - name: EGOV_ENC_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-enc-service
+
+  - name: EGOV_MDMS_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-mdms-service
+
+  - name: EGOV_MDMS_SEARCH_ENDPOINT
+    value: "egov-mdms-service/v1/_search"
+
+  - name: MDMS_VERIFICATION_MODULE
+    value: "common-masters"
+
+  - name: MDMS_VERIFICATION_MASTER
+    value: "VerificationConfiguration"
+
+  - name: MDMS_VERIFICATION_CACHE_TTL_SECONDS
+    value: "300"
+
+  - name: MDMS_GENDER_MODULE
+    value: "common-masters"
+
+  - name: MDMS_GENDER_MASTER
+    value: "GenderType"
+
+  - name: EGOV_ENC_ENCRYPT_ENDPOINT
+    value: "egov-enc-service/crypto/v1/_encrypt"
+
+  - name: EGOV_ENC_DECRYPT_ENDPOINT
+    value: "egov-enc-service/crypto/v1/_decrypt"
+
+  - name: EGOV_IDGEN_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-idgen
+
+  - name: EGOV_IDGEN_PATH
+    value: "egov-idgen/id/_generate"
+
+  - name: EGOV_IDGEN_ACK_NAME
+    value: "esign.txnid"
+
+  - name: EGOV_IDGEN_ACK_FORMAT
+    value: "PG-[cy:yyyy-MM-dd]-[SEQ_EG_PG_TXN]"
+
+  - name: EGOV_USER_ENDPOINT
+    value: "user/digilocker/oauth/token"
+
+  - name: FILESTORE_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: egov-filestore
+
+  - name: FILESTORE_POST_ENDPOINT
+    value: "filestore/v1/files"
+
+  - name: EGOV_PAYER_VALIDATION_ENABLE
+    value: "true"
+
+  - name: EGOV_INTEGRATION_SYSTEM_USER_UUID
+    value: "3b666f31-92c2-4e74-8122-300494b8e978"
+

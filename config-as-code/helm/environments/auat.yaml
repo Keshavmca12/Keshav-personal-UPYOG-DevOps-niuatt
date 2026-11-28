@@ -149,6 +149,7 @@ cluster-configs:
                 mdms-v2: http://mdms-v2.egov:8080/
                 gis-service: "http://gis-service:8080/"
                 requester-services-dx: "http://requester-services-dx:8080/"
+                upyog-family-service: "http://upyog-family-service:8080/"
                 verification-service: "http://verification-service:8080/"
                 adv-services: "http://adv-services:8080/"
                 sv-services: "http://sv-services:8080/"
