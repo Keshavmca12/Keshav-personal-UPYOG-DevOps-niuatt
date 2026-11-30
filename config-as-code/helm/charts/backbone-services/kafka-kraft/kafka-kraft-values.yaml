@@ -1,0 +1,20 @@
+# Overrides applied to the kafka-kraft (upstream Bitnami) chart by egov-deployer.
+namespace: kafka-kraft
+
+# Expose broker/JVM/partition metrics via the JMX exporter sidecar + ServiceMonitor.
+metrics:
+  kafka:
+    enabled: false
+  jmx:
+    enabled: true
+    image:
+      registry: docker.io
+      repository: bitnamilegacy/jmx-exporter
+      tag: 0.19.0-debian-11-r95
+  serviceMonitor:
+    enabled: true
+    interval: 30s
+    labels:
+      release: kube-prometheus-stack
+  prometheusRule:
+    enabled: false

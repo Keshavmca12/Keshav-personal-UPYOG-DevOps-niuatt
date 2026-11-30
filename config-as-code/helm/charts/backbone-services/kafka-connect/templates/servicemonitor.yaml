@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: kafka-connect-jmx
+  namespace: {{ .Values.namespace }}
+  labels:
+    release: kube-prometheus-stack
+    app: kafka-connect
+    group: infra
+spec:
+  namespaceSelector:
+    matchNames:
+    - {{ .Values.namespace }}
+  selector:
+    matchLabels:
+      app: kafka-connect
+      group: infra
+  endpoints:
+  - port: jmx-metrics
+    path: /
+    interval: 30s

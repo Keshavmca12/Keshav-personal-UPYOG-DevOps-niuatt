@@ -1,0 +1,116 @@
+{{- if .Values.prometheusRule.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ .Values.name }}
+  namespace: {{ .Values.namespace }}
+  labels:
+{{ toYaml .Values.prometheusRule.labels | indent 4 }}
+spec:
+  groups:
+  - name: kafka-broker
+    rules:
+    - alert: KafkaBrokerDown
+      expr: absent(up{namespace="{{ .Values.kafkaNamespace }}", service=~".*-jmx-metrics"}) or up{namespace="{{ .Values.kafkaNamespace }}", service=~".*-jmx-metrics"} == 0
+      for: 3m
+      labels:
+        severity: critical
+        team: kafka
+      annotations:
+        summary: "Kafka broker metrics endpoint is down ({{ "{{ $labels.pod }}" }})"
+        description: "Kafka broker metrics target in namespace {{ .Values.kafkaNamespace }} has been down for more than 3 minutes."
+    - alert: KafkaUnderReplicatedPartitions
+      expr: kafka_server_replicamanager_total_underreplicatedpartitions_value > 0
+      for: 10m
+      labels:
+        severity: warning
+        team: kafka
+      annotations:
+        summary: "Kafka has under-replicated partitions ({{ "{{ $labels.pod }}" }})"
+        description: "{{ "{{ $value }}" }} partitions are under-replicated on {{ "{{ $labels.pod }}" }}. Replication is degraded."
+    - alert: KafkaOfflinePartitions
+      expr: kafka_controller_kafkacontroller_offlinepartitionscount_value > 0
+      for: 2m
+      labels:
+        severity: critical
+        team: kafka
+      annotations:
+        summary: "Kafka has offline partitions"
+        description: "{{ "{{ $value }}" }} partitions are offline. Producers/consumers for those partitions are failing."
+    - alert: KafkaActiveControllerNotOne
+      expr: sum(kafka_controller_kafkacontroller_activecontrollercount_value) != 1
+      for: 5m
+      labels:
+        severity: critical
+        team: kafka
+      annotations:
+        summary: "Kafka has no single active controller"
+        description: "The KRaft cluster does not have exactly one active controller (value={{ "{{ $value }}" }})."
+    - alert: KafkaIsrShrinkRateHigh
+      expr: sum by (pod) (rate(kafka_server_replicamanager_total_isrshrinkspersec_count[5m])) > 0.1
+      for: 10m
+      labels:
+        severity: warning
+        team: kafka
+      annotations:
+        summary: "Kafka ISR is shrinking frequently ({{ "{{ $labels.pod }}" }})"
+        description: "Replicas are being removed from the ISR at {{ "{{ $value }}" }}/s on {{ "{{ $labels.pod }}" }}."
+    - alert: KafkaRequestHandlerIdleLow
+      expr: kafka_server_kafkarequesthandlerpool_total_requesthandleravgidlepercent_value < {{ .Values.prometheusRule.thresholds.requestHandlerIdlePercent }}
+      for: 10m
+      labels:
+        severity: warning
+        team: kafka
+      annotations:
+        summary: "Kafka request handler threads are saturated ({{ "{{ $labels.pod }}" }})"
+        description: "Average request handler idle is {{ "{{ $value }}" }}, below {{ .Values.prometheusRule.thresholds.requestHandlerIdlePercent }}."
+    - alert: KafkaJvmHeapHigh
+      expr: sum by (pod) (kafka_jvm_memory_bytes_used{area="heap"}) / sum by (pod) (kafka_jvm_memory_bytes_max{area="heap"}) > {{ .Values.prometheusRule.thresholds.jvmHeapUsedRatio }}
+      for: 10m
+      labels:
+        severity: warning
+        team: kafka
+      annotations:
+        summary: "Kafka broker JVM heap usage is high ({{ "{{ $labels.pod }}" }})"
+        description: "Heap usage is above {{ .Values.prometheusRule.thresholds.jvmHeapUsedRatio }} of max on {{ "{{ $labels.pod }}" }}."
+  - name: kafka-consumer-lag
+    rules:
+    - alert: KafkaConsumerLagHigh
+      expr: sum by (consumergroup, topic) (kafka_consumergroup_lag) > {{ .Values.prometheusRule.thresholds.consumerLag }}
+      for: 15m
+      labels:
+        severity: warning
+        team: kafka
+      annotations:
+        summary: "Kafka consumer lag is high ({{ "{{ $labels.consumergroup }}" }})"
+        description: "Consumer group {{ "{{ $labels.consumergroup }}" }} is {{ "{{ $value }}" }} messages behind on topic {{ "{{ $labels.topic }}" }}."
+    - alert: KafkaConsumerLagGrowing
+      expr: sum by (consumergroup) (kafka_consumergroup_lag) - sum by (consumergroup) (kafka_consumergroup_lag offset 1h) > {{ .Values.prometheusRule.thresholds.consumerLagGrowing }}
+      for: 15m
+      labels:
+        severity: warning
+        team: kafka
+      annotations:
+        summary: "Kafka consumer lag is growing ({{ "{{ $labels.consumergroup }}" }})"
+        description: "Consumer group {{ "{{ $labels.consumergroup }}" }} lag grew by more than {{ .Values.prometheusRule.thresholds.consumerLagGrowing }} over the last hour."
+    - alert: KafkaExporterDown
+      expr: absent(up{namespace="{{ .Values.exporterNamespace }}", service="prometheus-kafka-exporter"}) or up{namespace="{{ .Values.exporterNamespace }}", service="prometheus-kafka-exporter"} == 0
+      for: 5m
+      labels:
+        severity: critical
+        team: kafka
+      annotations:
+        summary: "prometheus-kafka-exporter is down"
+        description: "The kafka-exporter target in namespace {{ .Values.exporterNamespace }} has been down for more than 5 minutes; consumer lag is not being collected."
+  - name: kafka-connect
+    rules:
+    - alert: KafkaConnectDown
+      expr: up{namespace="{{ .Values.kafkaNamespace }}", service=~".*kafka-connect.*"} == 0
+      for: 5m
+      labels:
+        severity: critical
+        team: kafka
+      annotations:
+        summary: "Kafka Connect metrics endpoint is down"
+        description: "The Kafka Connect ({{ "{{ $labels.service }}" }}) metrics target has been down for more than 5 minutes."
+{{- end }}

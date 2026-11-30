@@ -1059,6 +1059,9 @@ kafka-connect:
         items:
           - key: elastic-truststore.jks
             path: elastic-truststore.jks
+    - name: jmx-connect-config
+      configMap:
+        name: kafka-connect-jmx-configmap
   extraVolumeMounts: |
     - name: elasticsearch-ca
       mountPath: /tmp/elastic-truststore.jks
@@ -1078,6 +1081,25 @@ kafka-connect-infra:
       mountPath: /tmp/elastic-truststore.jks
       subPath: elastic-truststore.jks
       readOnly: true
+
+# kafka-kraft (live KRaft broker) metrics are configured in
+# charts/backbone-services/kafka-kraft/kafka-kraft-values.yaml (upstream Bitnami chart).
+
+# prometheus-kafka-exporter (consumer-group lag) >>>>>>>>>>>>>>>>>>>>
+prometheus-kafka-exporter:
+  namespace: kafka-cluster
+  replicas: "1"
+  topicFilter: ".*"
+  consumerGroupFilter: ".*"
+  kafkaVersion: "3.6.1"
+  args: |
+    - '--kafka.server=release-name-kafka-controller-headless.kafka-kraft:9092'
+    - '--topic.filter={{ .Values.topicFilter }}'
+    - '--group.filter={{ .Values.consumerGroupFilter }}'
+    - '--kafka.version={{ .Values.kafkaVersion }}'
+  serviceMonitor:
+    honorLabels: true
+    interval: 30s
 
 
 # zookeeper-v2 AWS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>

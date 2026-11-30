@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kafka-connect-jmx-configmap
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: kafka-connect
+    group: infra
+data:
+  jmx-connect-prometheus.yml: |-
+    jmxUrl: service:jmx:rmi:///jndi/rmi://127.0.0.1:5555/jmxrmi
+    lowercaseOutputName: true
+    lowercaseOutputLabelNames: true
+    ssl: false
+    whitelistObjectNames:
+      - "kafka.connect:type=connect-worker-metrics"
+      - "kafka.connect:type=connect-worker-rebalance-metrics"
+      - "kafka.connect:type=connect-metrics"
+      - "java.lang:type=Memory"
+      - "java.lang:type=GarbageCollector,*"
+      - "java.lang:type=OperatingSystem"
+    rules:
+      - pattern: ".*"

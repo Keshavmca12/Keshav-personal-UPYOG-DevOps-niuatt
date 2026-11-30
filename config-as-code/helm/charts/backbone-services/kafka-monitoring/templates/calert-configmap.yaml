@@ -1,0 +1,23 @@
+{{- if .Values.calert.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.calert.name }}-config
+  namespace: {{ .Values.calert.namespace }}
+  labels:
+    app: {{ .Values.calert.name }}
+    group: monitoring
+data:
+  config.toml: |-
+    [app]
+    address = "0.0.0.0:{{ .Values.calert.containerPort }}"
+    server_timeout = "60s"
+    enable_request_logs = true
+    log = "info"
+
+    [providers.kafka]
+    type = "google_chat"
+    max_idle_conns = 50
+    timeout = "30s"
+    template = "static/message.tmpl"
+{{- end }}
