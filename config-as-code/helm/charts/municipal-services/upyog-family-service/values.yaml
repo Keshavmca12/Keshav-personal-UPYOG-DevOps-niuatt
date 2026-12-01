@@ -154,6 +154,10 @@ env: |
     value: "ug_family_schema_version"
   - name: SPRING_KAFKA_CONSUMER_GROUP_ID
     value: "upyog-family-service"
+  - name: SPRING_REDIS_HOST 
+    value: redis.backbone
+  - name: SPRING_REDIS_PORT
+    value: "6379"
   - name: SPRING_KAFKA_PRODUCER_KEY_SERIALIZER
     value: "org.apache.kafka.common.serialization.StringSerializer"
   - name: SPRING_KAFKA_PRODUCER_VALUE_SERIALIZER
