@@ -105,9 +105,9 @@ env: |
   - name: EGOV_OTP_VALIDATE_PATH
     value: "/otp/v1/_validate"
   - name: FAMILY_MDMS_MODULE
-    value: "common-masters"
+    value: "Family"
   - name: FAMILY_MDMS_RELATIONSHIP_MASTER
-    value: "FamilyRelationship"
+    value: "Relationship"
   - name: FAMILY_MDMS_RELATIONSHIP_FILTER
     value: "[?(@.active==true)]"
   - name: FAMILY_RELATIONSHIP_CACHE_TTL
