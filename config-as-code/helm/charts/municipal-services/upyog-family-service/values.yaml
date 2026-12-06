@@ -73,7 +73,7 @@ env: |
         name: egov-service-host
         key: egov-user
   - name: EGOV_USER_SEARCH_PATH
-    value: "/user/_search"
+    value: "/user/profile/_search"
   - name: EGOV_FILESTORE_HOST
     valueFrom:
       configMapKeyRef:
@@ -163,8 +163,9 @@ env: |
   - name: SPRING_KAFKA_PRODUCER_VALUE_SERIALIZER
     value: "org.springframework.kafka.support.serializer.JsonSerializer"
   - name: EGOV_USER_CREATE_PATH
-    value: "/user/citizen/_create"
-  - name: EGOV_USER_MEMBER_ASSET_SYNC_PATH
+    value: "/user/profile/_create"
+  - name: EGOV_USER_UPDATE_PATH
+    value: "/user/profile/_update"
     value: "/user/profile/_sync-member-assets"
   - name: EGOV_USER_PROPERTY_CONSENT_VALIDATE_PATH
     value: "/user/v1/urban-property/consent/_validate"
