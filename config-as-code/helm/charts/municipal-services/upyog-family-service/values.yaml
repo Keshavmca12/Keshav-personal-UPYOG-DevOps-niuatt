@@ -166,7 +166,6 @@ env: |
     value: "/user/profile/_create"
   - name: EGOV_USER_UPDATE_PATH
     value: "/user/profile/_update"
-    value: "/user/profile/_sync-member-assets"
   - name: EGOV_USER_PROPERTY_CONSENT_VALIDATE_PATH
     value: "/user/v1/urban-property/consent/_validate"
   - name: FAMILY_CONSENT_MOCK_FIXED_OTP
