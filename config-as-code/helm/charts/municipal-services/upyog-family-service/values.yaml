@@ -172,7 +172,7 @@ env: |
   - name: FAMILY_CONSENT_MOCK_ENABLED
     value: "true"
   - name: FAMILY_CONSENT_TOKEN_TTL_MINUTES
-    value: "15"
+    value: "30"
   - name: FAMILY_CONSENT_CONSUMED_REPLAY_TTL_MINUTES
     value: "1440"
   - name: FAMILY_DEFAULT_OFFSET
