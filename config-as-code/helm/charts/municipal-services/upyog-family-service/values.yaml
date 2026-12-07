@@ -62,11 +62,25 @@ env: |
     value: "family.id"
   - name: EGOV_IDGEN_MEMBER_ID_NAME
     value: "family.member.id"
+  - name: EGOV_IDGEN_FAMILY_APPLICATION_NUM
+    value: "family.application.num"
+  - name: EGOV_IDGEN_RURAL_PROPERTY_ID_NAME
+    value: "rural.property.id"
   - name: EGOV_WORKFLOW_HOST
     valueFrom:
       configMapKeyRef:
         name: egov-service-host
-        key: egov-workflow-v2 
+        key: egov-workflow-v2
+  - name: EGOV_WORKFLOW_TRANSITION_PATH
+    value: "/egov-workflow-v2/egov-wf/process/_transition"
+  - name: EGOV_WORKFLOW_BUSINESSSERVICE_SEARCH_PATH
+    value: "/egov-workflow-v2/egov-wf/businessservice/_search"
+  - name: EGOV_WORKFLOW_PROCESSINSTANCE_SEARCH_PATH
+    value: "/egov-workflow-v2/egov-wf/process/_search"
+  - name: FAMILY_WORKFLOW_BUSINESS_SERVICE
+    value: "family-service"
+  - name: FAMILY_WORKFLOW_MODULE_NAME
+    value: "family-service"
   - name: EGOV_USER_HOST
     valueFrom:
       configMapKeyRef:
@@ -74,6 +88,21 @@ env: |
         key: egov-user
   - name: EGOV_USER_SEARCH_PATH
     value: "/user/profile/_search"
+  - name: EGOV_USER_AADHAAR_SEARCH_PATH
+    value: "/user/profile/aadhaar/_search"
+  - name: EGOV_USER_LOGIN_V2_PATH
+    value: "/user/users/v2/_login"
+  - name: EGOV_USER_CREATE_PATH
+    value: "/user/profile/_create"
+  - name: EGOV_USER_UPDATE_PATH
+    value: "/user/profile/_update"
+  - name: STATE_LEVEL_TENANT_ID
+    valueFrom:
+      configMapKeyRef:
+        name: egov-config
+        key: egov-state-level-tenant-id
+  - name: EGOV_FAMILY_PRIVILEGED_ROLES
+    value: "FAMILY_APPROVER,FAMILY_VIEWER,SUPERUSER,SYSTEM,INTERNAL_MICROSERVICE_ROLE"
   - name: EGOV_FILESTORE_HOST
     valueFrom:
       configMapKeyRef:
@@ -132,12 +161,20 @@ env: |
     value: "leave-ug-family-member"
   - name: FAMILY_KAFKA_ASSIGN_HOF_TOPIC
     value: "assign-ug-family-hof"
+  - name: FAMILY_KAFKA_ASSET_PROPERTY_SAVE_TOPIC
+    value: "save-ug-user-property"
+  - name: FAMILY_KAFKA_ASSET_INCOME_SAVE_TOPIC
+    value: "save-ug-user-income"
+  - name: FAMILY_KAFKA_ASSET_VEHICLE_SAVE_TOPIC
+    value: "save-ug-user-vehicle"
   - name: KAFKA_TOPICS_NOTIFICATION_SMS
     value: "egov.core.notification.sms"
   - name: FAMILY_CONSENT_MOCK_ENABLED
     value: "true"
   - name: FAMILY_CONSENT_TOKEN_TTL_MINUTES
-    value: "15"
+    value: "30"
+  - name: FAMILY_CONSENT_CONSUMED_REPLAY_TTL_MINUTES
+    value: "1440"
   - name: FAMILY_DEFAULT_OFFSET
     value: "0"
   - name: FAMILY_DEFAULT_LIMIT
@@ -162,12 +199,6 @@ env: |
     value: "org.apache.kafka.common.serialization.StringSerializer"
   - name: SPRING_KAFKA_PRODUCER_VALUE_SERIALIZER
     value: "org.springframework.kafka.support.serializer.JsonSerializer"
-  - name: EGOV_USER_CREATE_PATH
-    value: "/user/profile/_create"
-  - name: EGOV_USER_UPDATE_PATH
-    value: "/user/profile/_update"
-  - name: EGOV_USER_PROPERTY_CONSENT_VALIDATE_PATH
-    value: "/user/v1/urban-property/consent/_validate"
   - name: FAMILY_CONSENT_MOCK_FIXED_OTP
     value: "123456"
   - name: FAMILY_OTP_VERIFY_MAX_ATTEMPTS
@@ -176,7 +207,44 @@ env: |
     value: "10"
   - name: FAMILY_SMS_OTP_MESSAGE_TEMPLATE
     value: "Your OTP to authorize joining your family in UPYOG is %s."
-  - name: FAMILY_MEMBER_ASSET_SYNC_FAIL_ON_ERROR
-    value: "true"
   - name: FAMILY_MEMBER_VERIFICATION_MANDATORY_FOR_ALL
     value: "false"
+  - name: EGOV_ASSET_PRIVILEGED_ROLES
+    value: "EMPLOYEE,SYSTEM,INTERNAL_MICROSERVICE_ROLE,SUPERUSER,ADMIN"
+  - name: EGOV_ASSET_SEARCH_DEFAULT_LIMIT
+    value: "50"
+  - name: EGOV_ASSET_SEARCH_MAX_LIMIT
+    value: "100"
+  - name: EGOV_ASSET_SEARCH_DEFAULT_OFFSET
+    value: "0"
+  - name: MDMS_INCOME_IDENTIFIER_TYPE_ENABLED
+    value: true
+  - name: MDMS_INCOME_IDENTIFIER_TYPE_MODULENAME
+    value: "Family"
+  - name: MDMS_INCOME_IDENTIFIER_TYPE_MASTERNAME
+    value: "TaxIdTypes"
+  - name: MDMS_INCOME_IDENTIFIER_TYPE_FILTER
+    value: "[?(@.active==true)]"
+  - name: INCOME_IDENTIFIER_TYPES_ALLOWED
+    value: "PAN,TAN,GST,GSTIN"
+  - name: INCOME_IDENTIFIER_TYPE_CACHE_TTL_MILLIS
+    value: "300000"
+  - name: PROPERTY_SERVICE_HOST
+    valueFrom:
+      configMapKeyRef:
+        name: egov-service-host
+        key: property-services
+  - name: PROPERTY_SERVICE_SEARCH_ENDPOINT
+    value: "property-services/property/_search"
+  - name: PROPERTY_SERVICE_SYSTEM_ROLE
+    value: "INTERNAL_MICROSERVICE_ROLE"
+  - name: PROPERTY_OTP_FIXED_ENABLED
+    value: true
+  - name: PROPERTY_OTP_FIXED_VALUE
+    value: "123456"
+  - name: PROPERTY_OTP_REFERENCE_TTL_MS
+    value: "1800000"
+  - name: PROPERTY_OTP_VERIFY_MAX_ATTEMPTS
+    value: "3"
+  - name: PROPERTY_CONSENT_TOKEN_TTL_MS
+    value: "1800000"
