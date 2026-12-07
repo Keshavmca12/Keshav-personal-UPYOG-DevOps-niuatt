@@ -218,7 +218,7 @@ env: |
   - name: EGOV_ASSET_SEARCH_DEFAULT_OFFSET
     value: "0"
   - name: MDMS_INCOME_IDENTIFIER_TYPE_ENABLED
-    value: true
+    value: "true"
   - name: MDMS_INCOME_IDENTIFIER_TYPE_MODULENAME
     value: "Family"
   - name: MDMS_INCOME_IDENTIFIER_TYPE_MASTERNAME
@@ -239,7 +239,7 @@ env: |
   - name: PROPERTY_SERVICE_SYSTEM_ROLE
     value: "INTERNAL_MICROSERVICE_ROLE"
   - name: PROPERTY_OTP_FIXED_ENABLED
-    value: true
+    value: "true"
   - name: PROPERTY_OTP_FIXED_VALUE
     value: "123456"
   - name: PROPERTY_OTP_REFERENCE_TTL_MS
