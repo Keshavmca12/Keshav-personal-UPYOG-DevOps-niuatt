@@ -20,7 +20,6 @@ initContainers:
 # Container Configs
 image:
   repository: "egov-user"
-# Urban property OTP session registry supports Redis distributed cache and atomic lockout; safe for multi-pod replicas when Redis is enabled
 replicas: "1"
 healthChecks:
   enabled: true
@@ -203,23 +202,6 @@ env: |
     value: "/v3/api-docs"
   - name: SPRINGDOC_SWAGGER_UI_PATH
     value: "/swagger-ui.html"
-  - name: FAMILY_SERVICE_HOST
-    valueFrom:
-      configMapKeyRef:
-        name: egov-service-host
-        key: upyog-family-service
-  - name: FAMILY_SERVICE_STATE_JIT_ENDPOINT
-    value: "/family/v1/state/_jitProvision"
-  - name: FAMILY_SERVICE_SEARCH_ENDPOINT
-    value: "/family/v1/family/_search"
-  - name: FAMILY_MDMS_MODULE
-    value: "common-masters"
-  - name: FAMILY_MDMS_CONFIGURATION_MASTER
-    value: "FamilyConfiguration"
-  - name: FAMILY_MDMS_CONFIGURATION_FILTER
-    value: "[?(@.active==true)]"
-  - name: FAMILY_CONFIGURATION_CACHE_TTL
-    value: "86400000"
   - name: AADHAAR_MOCK_ENABLED
     value: "true"
   - name: EGOV_IDGEN_HOST
@@ -233,48 +215,5 @@ env: |
     value: "user.citizen.id"
   - name: EGOV_IDGEN_USER_DOC_ID_NAME
     value: "user.document.id"
-  - name: EGOV_IDGEN_RURAL_PROPERTY_ID_NAME
-    value: "rural.property.id"
   - name: EGOV_USER_OAUTH_TOKEN_ENDPOINT
     value: "/user/oauth/token"
-  - name: MDMS_INCOME_IDENTIFIER_TYPE_ENABLED
-    value: "true"
-  - name: MDMS_INCOME_IDENTIFIER_TYPE_MODULENAME
-    value: "common-masters"
-  - name: MDMS_INCOME_IDENTIFIER_TYPE_MASTERNAME
-    value: "IncomeIdentifier"
-  - name: MDMS_INCOME_IDENTIFIER_TYPE_FILTER
-    value: "[?(@.active==true)]"
-  - name: INCOME_IDENTIFIER_TYPES_ALLOWED
-    value: "PAN,TAN,GSTIN"
-  - name: INCOME_IDENTIFIER_TYPE_CACHE_TTL_MILLIS
-    value: "300000"
-  - name: EGOV_ASSET_PRIVILEGED_ROLES
-    value: "EMPLOYEE,SYSTEM,INTERNAL_MICROSERVICE_ROLE,SUPERUSER,ADMIN,CSC_OPERATOR"
-  - name: EGOV_FAMILY_PRIVILEGED_ROLES
-    value: "FAMILY_APPROVER,FAMILY_VIEWER,SUPERUSER,SYSTEM,INTERNAL_MICROSERVICE_ROLE"
-  - name: EGOV_ASSET_SEARCH_DEFAULT_LIMIT
-    value: "50"
-  - name: EGOV_ASSET_SEARCH_MAX_LIMIT
-    value: "100"
-  - name: EGOV_ASSET_SEARCH_DEFAULT_OFFSET
-    value: "0"
-  - name: PROPERTY_SERVICE_HOST
-    valueFrom:
-      configMapKeyRef:
-        name: egov-service-host
-        key: property-services
-  - name: PROPERTY_SERVICE_SEARCH_ENDPOINT
-    value: "property-services/property/_search"
-  - name: PROPERTY_SERVICE_SYSTEM_ROLE
-    value: "INTERNAL_MICROSERVICE_ROLE"
-  - name: PROPERTY_OTP_FIXED_ENABLED
-    value: "false"
-  - name: PROPERTY_OTP_REFERENCE_TTL_MS
-    value: "900000"
-  - name: PROPERTY_OTP_VERIFY_MAX_ATTEMPTS
-    value: "3"
-  - name: PROPERTY_CONSENT_TOKEN_TTL_MS
-    value: "900000"
-  - name: EGOV_SERVICES_OTP_CREATE_OTP
-    value: "otp/v1/_create"
