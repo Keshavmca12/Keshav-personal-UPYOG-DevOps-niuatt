@@ -1,0 +1,20 @@
+{{- if and .Values.calert.enabled .Values.calert.serviceMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ .Values.calert.name }}
+  namespace: {{ .Values.calert.namespace }}
+  labels:
+{{ toYaml .Values.calert.serviceMonitor.labels | indent 4 }}
+spec:
+  namespaceSelector:
+    matchNames:
+    - {{ .Values.calert.namespace }}
+  selector:
+    matchLabels:
+      app: {{ .Values.calert.name }}
+  endpoints:
+  - port: http
+    path: /metrics
+    interval: {{ .Values.calert.serviceMonitor.interval }}
+{{- end }}

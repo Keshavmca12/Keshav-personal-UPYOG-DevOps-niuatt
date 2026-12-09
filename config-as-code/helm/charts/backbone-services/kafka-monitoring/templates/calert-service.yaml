@@ -1,0 +1,17 @@
+{{- if .Values.calert.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.calert.name }}
+  namespace: {{ .Values.calert.namespace }}
+  labels:
+    app: {{ .Values.calert.name }}
+    group: monitoring
+spec:
+  selector:
+    app: {{ .Values.calert.name }}
+  ports:
+  - name: http
+    port: {{ .Values.calert.containerPort }}
+    targetPort: http
+{{- end }}

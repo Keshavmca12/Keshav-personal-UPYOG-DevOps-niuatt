@@ -1,0 +1,6 @@
+apiVersion: v2
+name: kafka-monitoring
+description: Kafka Prometheus alerting rules and Google Chat alert relay (calert)
+type: application
+version: 0.1.0
+appVersion: "1.0"

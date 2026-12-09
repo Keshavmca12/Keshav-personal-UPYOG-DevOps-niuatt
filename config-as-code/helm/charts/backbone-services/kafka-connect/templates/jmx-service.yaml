@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kafka-connect-jmx
+  namespace: {{ .Values.namespace }}
+  labels:
+    app: kafka-connect
+    group: infra
+spec:
+  selector:
+    app: kafka-connect
+  ports:
+  - name: jmx-metrics
+    port: 5556
+    targetPort: jmx-metrics

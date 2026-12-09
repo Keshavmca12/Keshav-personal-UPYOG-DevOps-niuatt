@@ -150,6 +150,10 @@ cluster-configs:
       namespace: monitoring
       name: alertmanager-main      
 
+    calert:
+      namespace: monitoring
+      name: calert-gchat
+
     jenkins:
       namespace: jenkins
       name: jenkins 
