@@ -77,3 +77,9 @@ env: |
   - name: PFMS_RETRY_SCHEDULER_CRON
     value: "0 0 19 * * *"
 
+  - name: PFMS_SCHEDULER_BATCHSIZE
+    value: "50"
+
+  - name: PFMS_IS_PROD
+    value: "true"
+
