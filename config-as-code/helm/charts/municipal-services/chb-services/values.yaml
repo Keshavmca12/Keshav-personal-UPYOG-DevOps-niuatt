@@ -64,7 +64,7 @@ env: |
       configMapKeyRef:
         name: egov-service-host
         key: egov-user
-  - name: EGOV_USER_CREATE_PATH
+  - name: EGOV_USER_V2_CREATE_PATH
     value: "v2/_create"
   - name: EGOV_USER_ADDRESS_CREATE_PATH
     value: "user/address/_create"
